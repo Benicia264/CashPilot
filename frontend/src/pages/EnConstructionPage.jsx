@@ -1,8 +1,14 @@
+import { Sparkles } from 'lucide-react';
+
 export default function EnConstructionPage() {
   return (
-    <div className="carte">
-      <h1>Page en construction 🚧</h1>
-      <p className="muted">Cet écran sera réalisé dans une prochaine étape.</p>
+    <div className="etat-vide">
+      <span className="etat-vide-icone"><Sparkles size={22} strokeWidth={1.8} /></span>
+      <h1>Cet espace arrive bientôt</h1>
+      <p className="muted">
+        Nous préparons cette page pour qu'elle s'intègre parfaitement à votre pilotage.
+        En attendant, vos factures, relances et prévisions sont disponibles dans le menu.
+      </p>
     </div>
   );
 }

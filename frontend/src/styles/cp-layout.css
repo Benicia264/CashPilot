@@ -1,0 +1,484 @@
+/* ==========================================================================
+   CashPilot : Coquille applicative (barre latérale + en-tête)
+   ========================================================================== */
+
+.cp-app {
+  min-height: 100dvh;
+  background: var(--ivoire);
+}
+
+.cp-menu,
+.cp-bas,
+.cp-feuille,
+.cp-feuille-fond { display: none; }
+
+.cp-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(125, 211, 252, 0.55);
+  border-radius: 50%;
+  background: linear-gradient(145deg, #38bdf8, #009fe3);
+  color: #ffffff;
+  font-family: var(--police-titre);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 12px -4px rgba(0, 159, 227, 0.55);
+}
+
+/* ---------- En-tête mobile ---------- */
+.cp-haut {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  height: 60px;
+  padding: 0 1rem;
+  background: var(--nuit-900);
+  color: var(--nuit-50);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.18);
+}
+
+.cp-haut-gauche,
+.cp-haut-droite {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.cp-haut-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--or-clair);
+  font-family: var(--police-titre);
+  font-size: 0.98rem;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+.cp-fil { display: none; }
+
+.cp-entreprise {
+  display: none;
+  align-items: center;
+  gap: 0.45rem;
+  max-width: 240px;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--ligne);
+  border-radius: 99px;
+  background: var(--fond-carte);
+  color: var(--texte-secondaire);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.cp-entreprise span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cp-cloche {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 50%;
+  color: var(--or-clair);
+  text-decoration: none;
+  transition: background-color 0.18s, border-color 0.18s;
+}
+
+.cp-cloche:hover {
+  background: rgba(56, 189, 248, 0.16);
+  border-color: rgba(56, 189, 248, 0.6);
+}
+
+.cp-cloche i {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--nuit-900);
+  border-radius: 50%;
+  background: var(--or);
+}
+
+.cp-qui { display: none; }
+
+.cp-app main.cp-contenu {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1.25rem 1rem calc(6rem + env(safe-area-inset-bottom));
+}
+
+.cp-page {
+  animation: cp-entree 0.35s var(--ease) both;
+}
+
+@keyframes cp-entree {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* ---------- Navigation mobile du bas ---------- */
+.cp-bas {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 0.4rem 0.25rem calc(0.45rem + env(safe-area-inset-bottom));
+  background: rgba(3, 22, 42, 0.97);
+  border-top: 1px solid rgba(56, 189, 248, 0.22);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 -10px 30px -18px rgba(14, 11, 10, 0.6);
+}
+
+.cp-bas a,
+.cp-bas button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.35rem 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: #9db8d2;
+  font: inherit;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.16s, background-color 0.16s;
+}
+
+.cp-bas .actif {
+  color: #7dd3fc;
+  background: rgba(56, 189, 248, 0.16);
+}
+
+.cp-feuille-fond {
+  position: fixed;
+  inset: 0;
+  z-index: 44;
+  display: block;
+  background: rgba(14, 11, 10, 0.55);
+  backdrop-filter: blur(3px);
+  animation: cp-fondu 0.2s ease-out both;
+}
+
+.cp-feuille {
+  position: fixed;
+  right: 0.75rem;
+  bottom: calc(4.75rem + env(safe-area-inset-bottom));
+  left: 0.75rem;
+  z-index: 45;
+  display: block;
+  padding: 0.5rem;
+  border: 1px solid var(--ligne);
+  border-radius: 20px;
+  background: var(--fond-carte);
+  box-shadow: var(--ombre-l);
+  animation: cp-montee 0.25s var(--ease) both;
+}
+
+.cp-feuille-entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.75rem 0.65rem;
+  border-bottom: 1px solid var(--ligne);
+  font-family: var(--police-titre);
+  font-size: 0.85rem;
+  color: var(--nuit-900);
+}
+
+.cp-feuille-entete button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--ivoire-2);
+  color: var(--texte-secondaire);
+  cursor: pointer;
+}
+
+.cp-feuille-liens {
+  display: grid;
+  gap: 0.15rem;
+  padding-top: 0.4rem;
+}
+
+.cp-feuille a,
+.cp-feuille button {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.72rem 0.8rem;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--texte-corps);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.cp-feuille a svg,
+.cp-feuille button svg { color: var(--bronze); }
+.cp-feuille a svg:last-child { margin-left: auto; color: var(--ligne-forte); }
+.cp-feuille a:hover,
+.cp-feuille button:hover { background: var(--nuit-50); }
+.cp-feuille-deco { color: var(--brique-fonce) !important; }
+.cp-feuille-deco svg { color: var(--brique) !important; }
+
+@keyframes cp-fondu { from { opacity: 0; } }
+@keyframes cp-montee {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+}
+
+/* ---------- Ordinateur : barre latérale ---------- */
+@media (min-width: 960px) {
+  .cp-bas,
+  .cp-feuille,
+  .cp-feuille-fond,
+  .cp-haut-logo { display: none; }
+
+  .cp-app {
+    display: grid;
+    grid-template-columns: 256px minmax(0, 1fr);
+  }
+
+  .cp-menu {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+    height: 100dvh;
+    overflow-y: auto;
+    padding: 1.6rem 1rem 1.25rem;
+    background:
+      radial-gradient(120% 55% at 0% 0%, rgba(125, 211, 252, 0.28), transparent 60%),
+      linear-gradient(180deg, #0d5aa8 0%, #0a4d8f 52%, #073763 100%);
+    color: #eef6fd;
+    border-right: 1px solid rgba(125, 211, 252, 0.25);
+    border-radius: 0 24px 24px 0;
+    box-shadow: 12px 0 32px -20px rgba(10, 46, 82, 0.45);
+  }
+
+  .cp-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.25rem 0.55rem;
+    text-decoration: none;
+  }
+
+  .cp-logo-texte {
+    display: grid;
+    line-height: 1.2;
+  }
+
+  .cp-logo-texte strong {
+    color: #ffffff;
+    font-family: var(--police-titre);
+    font-size: 1.16rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  .cp-logo-texte small {
+    margin-top: 0.12rem;
+    color: #bfdbfe;
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .cp-nav-groupes {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .cp-groupe {
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .cp-groupe-titre {
+    padding: 0 0.8rem;
+    color: rgba(191, 219, 254, 0.62);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .cp-menu nav,
+  .cp-menu-bas {
+    display: grid;
+    gap: 0.18rem;
+  }
+
+  .cp-menu a,
+  .cp-menu button {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.72rem 0.85rem;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    background: none;
+    color: #dbeafe;
+    font: inherit;
+    font-size: 0.89rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.18s var(--ease), color 0.18s, border-color 0.18s;
+  }
+
+  .cp-menu a svg { color: #7dd3fc; transition: color 0.18s; }
+
+  .cp-menu a:hover,
+  .cp-menu button:hover {
+    background: rgba(255, 255, 255, 0.13);
+    color: #ffffff;
+  }
+
+  .cp-menu a:hover svg { color: #ffffff; }
+
+  /* Item actif : pilule blanche, comme sur la maquette */
+  .cp-menu a.actif,
+  .cp-menu a.cp-lien-parametres.actif {
+    border-color: transparent;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #0a2e52;
+    font-weight: 700;
+    box-shadow: 0 10px 22px -12px rgba(3, 22, 42, 0.55);
+  }
+
+  .cp-menu a.actif svg,
+  .cp-menu a.cp-lien-parametres.actif svg { color: #009fe3; }
+
+  .cp-menu-bas {
+    margin-top: auto;
+    gap: 0.75rem;
+  }
+
+  .cp-menu-bas .cp-lien-parametres {
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 0;
+    padding-top: 1rem;
+  }
+
+  .cp-carte-user {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .cp-avatar-lg { width: 38px; height: 38px; }
+
+  .cp-qui {
+    display: grid;
+    min-width: 0;
+    line-height: 1.3;
+  }
+
+  .cp-qui b {
+    overflow: hidden;
+    color: #ffffff;
+    font-size: 0.83rem;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .cp-qui small {
+    color: #bfdbfe;
+    font-size: 0.7rem;
+  }
+
+  .cp-deco {
+    display: grid !important;
+    place-items: center;
+    flex: none;
+    width: 32px;
+    height: 32px;
+    margin-left: auto;
+    padding: 0 !important;
+    border-radius: 9px !important;
+    color: #bfdbfe !important;
+  }
+
+  .cp-deco:hover {
+    background: rgba(194, 69, 61, 0.18) !important;
+    color: #f0a9a3 !important;
+  }
+
+  .cp-haut {
+    height: 74px;
+    padding: 0 clamp(1.5rem, 3vw, 2.5rem);
+    background: rgba(255, 255, 255, 0.88);
+    border-bottom: 1px solid var(--ligne);
+    backdrop-filter: blur(16px) saturate(140%);
+    color: var(--nuit-900);
+  }
+
+  .cp-fil {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-left: 0.85rem;
+    border-left: 1px solid var(--ligne-forte);
+    color: var(--texte-secondaire);
+    font-size: 0.84rem;
+  }
+
+  .cp-fil strong {
+    color: var(--nuit-900);
+    font-weight: 600;
+  }
+
+  .cp-entreprise { display: inline-flex; }
+  .cp-cloche { border-color: var(--ligne-forte); background: var(--fond-carte); color: var(--bronze-fonce); }
+  .cp-cloche i { border-color: var(--fond-carte); }
+  .cp-cloche:hover { background: var(--or-pale); border-color: var(--or); }
+  .cp-haut .cp-avatar { border-color: transparent; box-shadow: 0 3px 10px -4px rgba(10, 46, 82, 0.35); }
+
+  .cp-app main.cp-contenu {
+    padding: 2rem clamp(1.5rem, 3vw, 2.5rem) 4rem;
+  }
+}

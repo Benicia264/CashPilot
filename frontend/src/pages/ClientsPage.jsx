@@ -48,7 +48,7 @@ function FormulaireClient({ client, surSucces, surAnnulation }) {
         <button
           type="button"
           onClick={surAnnulation}
-          style={{ background: 'transparent', border: 'none', cursor: 'pointer', color: '#667080' }}
+          style={{ background: 'transparent', border: 'none', cursor: 'pointer', color: 'var(--texte-secondaire)' }}
         >
           <X size={20} />
         </button>
@@ -93,7 +93,7 @@ function FormulaireClient({ client, surSucces, surAnnulation }) {
               value={valeurs.telephone}
               onChange={changer('telephone')}
             />
-            <span className="aide" style={{ marginTop: '0.35rem', fontSize: '0.8rem', color: '#667080' }}>
+            <span className="aide" style={{ marginTop: '0.35rem', fontSize: '0.8rem', color: 'var(--texte-secondaire)' }}>
               Avec l'indicatif du pays pour WhatsApp, par exemple +242 06 123 45 67.
             </span>
           </div>
@@ -105,7 +105,7 @@ function FormulaireClient({ client, surSucces, surAnnulation }) {
               <option value="whatsapp">WhatsApp</option>
               {valeurs.canalPrefere === 'sms' && <option value="sms">SMS</option>}
             </select>
-            <span className="aide" style={{ marginTop: '0.35rem', fontSize: '0.8rem', color: '#667080' }}>
+            <span className="aide" style={{ marginTop: '0.35rem', fontSize: '0.8rem', color: 'var(--texte-secondaire)' }}>
               {valeurs.canalPrefere === 'whatsapp'
                 ? 'Un numéro de téléphone est nécessaire.'
                 : 'Une adresse email est nécessaire.'}
@@ -253,8 +253,8 @@ export default function ClientsPage() {
                 <span className="client-id-contact">{c.email || c.telephone || 'Aucun contact'}</span>
               </div>
               <div className="client-contact">
-                <span>{c.email || '—'}</span>
-                <span>{c.telephone || '—'}</span>
+                <span>{c.email || 'Non renseigné'}</span>
+                <span>{c.telephone || 'Non renseigné'}</span>
               </div>
               <span className={`badge ${c.canalPrefere === 'whatsapp' ? 'badge-ok' : 'badge-neutre'}`}>
                 {CANAUX[c.canalPrefere] ?? c.canalPrefere}
@@ -292,17 +292,17 @@ export default function ClientsPage() {
 
       {/* Confirmation de suppression */}
       {aSupprimer && (
-        <div className="panneau" style={{ marginTop: '1.5rem', padding: '1.5rem', border: '1px solid #fecaca', background: '#fef2f2' }}>
-          <h3 style={{ margin: '0 0 0.5rem', color: '#b91c1c' }}>Supprimer {aSupprimer.nom} ?</h3>
+        <div className="panneau" style={{ marginTop: '1.5rem', padding: '1.5rem', border: '1px solid #efc7c2', background: 'var(--brique-pale)' }}>
+          <h3 style={{ margin: '0 0 0.5rem', color: 'var(--brique)' }}>Supprimer {aSupprimer.nom} ?</h3>
           {erreurSuppression && <div className="message-erreur" style={{ marginBottom: '0.75rem' }}>{erreurSuppression}</div>}
-          <p style={{ margin: '0 0 1.25rem', color: '#7f1d1d' }}>
+          <p style={{ margin: '0 0 1.25rem', color: 'var(--brique-fonce)' }}>
             <strong>{aSupprimer.nom}</strong> sera supprimé définitivement. Cette action ne peut pas être annulée.
           </p>
           <div style={{ display: 'flex', gap: '0.75rem' }}>
             <button className="bouton bouton-secondaire" onClick={() => setASupprimer(null)}>
               Annuler
             </button>
-            <button className="bouton" style={{ background: '#b91c1c', color: '#ffffff' }} onClick={supprimer}>
+            <button className="bouton" style={{ background: 'var(--brique)', color: '#ffffff' }} onClick={supprimer}>
               Supprimer
             </button>
           </div>

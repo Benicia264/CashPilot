@@ -2,7 +2,7 @@
 
 **CashPilot** est une application web de gestion de trésorerie pour petites et moyennes entreprises. Elle suit les factures et les paiements, relance automatiquement les clients en retard (email et WhatsApp), prévoit la trésorerie à 30, 60 et 90 jours et répond aux questions du dirigeant sur ses chiffres.
 
-Projet réalisé dans le cadre de la formation Fullstack d'Akieni Academy.
+Projet personnel de Benicia Moussana, développé en dehors de tout cadre scolaire ou professionnel.
 
 - Dépôt : https://github.com/Benicia264/CashPilot
 - Déploiement : frontend sur Netlify, API sur Render, base de données sur Neon.
@@ -92,7 +92,7 @@ Les montants sont exprimés en FCFA. L'application est multi-entreprises : chaqu
 - React avec Vite
 - `react-router-dom` (navigation), `recharts` (graphiques), `lucide-react` (icônes)
 - CSS simple avec variables (aucune bibliothèque de composants)
-- Polices Google Fonts : Sora (titres et chiffres) et Onest (texte)
+- Police système Arial (aucun téléchargement externe), comme les pages de connexion
 
 **Infrastructure**
 
@@ -361,9 +361,9 @@ Préfixe : `/api`. Format JSON. Les endpoints protégés demandent l'en-tête `A
 
 | Page | Adresse | Contenu |
 |---|---|---|
-| Accueil | `/` | En-tête animé (la courbe de trésorerie se trace, l'alerte de découvert apparaît), tuiles de fonctionnalités, **scène épinglée au défilement** (solde, courbe et événements avancent avec le défilement : salaires, loyer, découvert le 28 décembre, puis redressement après relances), étapes, section sur les données, appel final |
-| Connexion, inscription | `/connexion`, `/inscription` | Formulaires avec messages d'erreur |
-| Tableau de bord | `/app` | Quatre indicateurs avec variations, courbe de trésorerie (prudent / probable, solde à saisir si absent), créances par client, répartition des factures, entrées et sorties par semaine |
+| Accueil | `/` | Hero clair **sans image** : accroche bleu/nuit façon connexion, courbe de trésorerie animée recolorée en bleu (l'alerte de découvert apparaît), boutons « Créer mon compte » **magnétiques**, cartes en **tilt 3D** au survol, tuiles de fonctionnalités, étapes, section sur les données, appel final |
+| Connexion, inscription | `/connexion`, `/inscription` | Écrans « portail » : panneau bleu marine (formulaire) + photographie de bureau (`auth-bureau.jpg`) et promesse à droite, messages d'erreur |
+| Tableau de bord | `/app` | Carte d'accueil (résumé dynamique du jour, actions rapides, solde de départ et pastille d'alerte), quatre indicateurs avec variations, courbe de trésorerie (prudent / probable, solde à saisir si absent) et entrées/sorties par semaine à gauche ; colonne « À surveiller » (repères 30/60/90 jours en timeline), anneaux « Santé des factures » (recouvrées, payées, en attente, en retard) et « Top créances » par client à droite |
 | Clients | `/app/clients` | Liste, recherche, ajout, modification, suppression avec confirmation |
 | Factures | `/app/factures` | Gestion des factures et de leurs paiements |
 | Trésorerie | `/app/tresorerie` | Trésorerie prévue, avec graphiques |
@@ -372,24 +372,35 @@ Préfixe : `/api`. Format JSON. Les endpoints protégés demandent l'en-tête `A
 
 ### Navigation
 
-- Ordinateur : barre du haut avec navigation en pastilles, cloche (relances), paramètres, avatar, déconnexion.
-- Téléphone : barre du bas (Accueil, Factures, Clients, Trésorerie) et feuille « Plus » (pages secondaires et déconnexion).
+- Ordinateur : barre latérale bleue arrondie (groupes *Pilotage* et *Opérations*, profil et déconnexion) + en-tête clair avec fil d'Ariane, nom de l'entreprise et cloche (relances).
+- Téléphone : en-tête bleu marine, barre du bas (Accueil, Factures, Clients, Trésorerie) et feuille « Plus » (pages secondaires et déconnexion).
 - Le responsive a été testé sur ordinateur et sur téléphone.
 
 ### Identité visuelle
 
 | Couleur | Valeur | Usage |
 |---|---|---|
-| Nuit | `#16165C` | Structure, titres |
-| Outremer | `#4B47E5` | Actions principales, page active |
-| Ivoire | `#F8F7F3` | Fond |
-| Ambre | `#E7B63C` | Accent, « en attente » |
-| Vert | `#2F7D4F` | « Payée », variations positives |
-| Rouge | `#C8453B` | « En retard », découvert |
+| Bleu nuit | `#0A2E52` | Structure, titres, textes forts |
+| Bleu action | `#009FE3` | Actions principales, liens, accents |
+| Bleu ciel | `#38BDF8` | Page active, survols, filet graphique |
+| Fond clair | `#F2F8FD` | Fond de l'application |
+| Vert | `#1F8A5B` | « Payée », variations positives |
+| Rouge brique | `#C2453D` | « En retard », découvert |
 
-- Polices : Sora (titres, chiffres) et Onest (texte).
-- Les couleurs sont des variables CSS. `theme.css` est chargé **en dernier** dans `main.jsx` et redéfinit la palette finale.
+- Police : Arial / Helvetica (police système, comme les pages de connexion et d'inscription) — aucun chargement de Google Fonts.
+- Toutes les couleurs, rayons, ombres et transitions sont des variables CSS définies dans `theme.css`, chargé **en dernier** dans `main.jsx` : c'est le point d'autorité unique du design system.
 - Les animations sont discrètes et respectent `prefers-reduced-motion`.
+
+### Refonte visuelle « portail bleu »
+
+L'ensemble de l'application (accueil, connexion, inscription et espace connecté) partage la même identité bleu marine / bleu ciel en Arial :
+
+- **Thème global** : les variables de `theme.css`/`global.css` sont passées du charbon/or à la palette des pages de connexion ; la barre latérale est bleue et arrondie, l'item actif est une pilule blanche, les boutons principaux utilisent le dégradé bleu de connexion. Les anciennes variables (`--or`, `--bronze`, `--nuit-*`…) sont conservées comme alias pour ne pas casser les feuilles existantes.
+- **Landing** : hero sur fond clair (aucune image), textes retravaillés, bouton « Créer mon compte » magnétique et cartes inclinables au pointeur (`data-tilt`, désactivés sur tactile et avec `prefers-reduced-motion`).
+- **Dashboard** : carte d'accueil personnalisée, colonne d'alertes/repères, anneaux de santé des factures et liste des plus grosses créances (avec retard maximal, nouvellement exposé par l'API).
+- **Performance** : suppression des Google Fonts Sora/Onest (police système Arial partout, aucun requête externe) et suppression du double graphique créances/répartition au profit des anneaux et de la liste, qui lisent les mêmes données.
+- **Correctif de données** : les créances par client exposent désormais `total_du`, `nb_factures` et `retard_max` exploités par le frontend (auparavant le graphique lisait un champ `montant` absent).
+- **Backend** : `DATABASE_URL` prioritaire avec reconstruction depuis `DB_*` en local et SSL seulement si demandé (`?sslmode=require` ou `DB_SSL=true`) ; script `src/scripts/definirMotDePasse.js` pour réinitialiser un mot de passe en ligne de commande ; `.env.example` renommé (anciennement « `.env .example` »).
 
 ### Fonctionnement du frontend
 
@@ -453,6 +464,8 @@ Pour lancer l'API et la base avec Docker à la place, voir la section 12.
 | `npm --prefix frontend run build` | Compile le frontend pour la production |
 
 > Nodemon ne surveille pas `.env` : après l'avoir modifié, redémarrez le serveur.
+>
+> Sur Windows avec PowerShell, si `npm` est bloqué par la politique d'exécution (`npm.ps1`), utilisez `npm.cmd` (ex. `npm.cmd run dev:all`).
 
 ---
 
@@ -463,14 +476,18 @@ Exemple de fichier `.env` en développement :
 ```env
 PORT=3000
 
+# DATABASE_URL est prioritaire (ex. Neon : postgres://user:pass@host/db?sslmode=require)
+# Sans DATABASE_URL, la connexion est reconstruite depuis DB_* (local / Docker)
+DATABASE_URL=
 DB_NAME=cashpilot
 DB_USER=postgres
 DB_PASSWORD=votre_mot_de_passe_postgres
 DB_HOST=localhost
 DB_PORT=5432
+# DB_SSL=true   # si la base exige SSL et que l'URL ne contient pas ?sslmode=require
 
 # Secret de signature des jetons (32 caractères minimum)
-JWT_SECRET=colle_ici_un_secret_long_et_aleatoire
+JWT_SECRET=colle_ici_un_secret_long_et_aleatoire_d_au_moins_32_caracteres
 JWT_EXPIRE=8h
 
 # Indicatif ajouté aux numéros locaux pour les liens WhatsApp
@@ -493,7 +510,9 @@ node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
 | Variable | Obligatoire | Description |
 |---|---|---|
 | `PORT` | Non (3000 par défaut) | Port de l'API (avec Docker, aussi port publié sur la machine) |
-| `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT` | Oui | Connexion PostgreSQL (avec Docker, aussi identifiants de la base créée) |
+| `DATABASE_URL` | Non en local | Chaîne de connexion PostgreSQL, prioritaire sur `DB_*`. Le SSL est activé automatiquement si l'URL contient `?sslmode=require` ou si `DB_SSL=true` |
+| `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT` | Oui si `DATABASE_URL` est vide | Connexion PostgreSQL en développement / Docker (aussi identifiants de la base créée) |
+| `DB_SSL` | Non | `true` pour forcer SSL quand `DATABASE_URL` ne contient pas `?sslmode=require` |
 | `JWT_SECRET` | Oui | Secret de signature des jetons, 32 caractères minimum (le serveur refuse de démarrer sinon) |
 | `JWT_EXPIRE` | Non (`8h`) | Durée de validité d'un jeton |
 | `INDICATIF_PAYS` | Non | Indicatif ajouté aux numéros locaux (liens WhatsApp) |
@@ -600,6 +619,26 @@ L'API répond alors sur `http://localhost:3000` (ou le port défini par `PORT`),
 Les trois services sont indépendants : le frontend, l'API et la base se déploient et évoluent séparément.
 
 Les variables d'environnement de la section 11 se renseignent dans les paramètres de la plateforme qui héberge l'API. Aucun secret ne doit être écrit dans le dépôt.
+
+### Envoyer les modifications sur GitHub puis en ligne, sans rien casser
+
+Le déploiement est entièrement automatique : **Netlify** (frontend) et **Render** (API) reconstruisent à chaque fusion sur leur branche de production (`main`). Pour ne jamais casser la production, on pousse d'abord sur une branche de fonctionnalité, on vérifie le déploiement de prévisualisation, puis seulement on fusionne :
+
+```powershell
+# 1. Vérifier avant d'envoyer (le build doit passer)
+npm.cmd --prefix frontend run build
+
+# 2. Engager le travail sur la branche de la fonctionnalité, puis l'envoyer
+git checkout fix/refonte-site
+git add .
+git commit -m "Refonte visuelle portail bleu : landing, connexion et dashboard"
+git push -u origin fix/refonte-site
+```
+
+3. Sur GitHub, ouvrir une *pull request* `fix/refonte-site` → `develop` : Netlify construit un **déploiement de prévisualisation de la branche** (l'adresse est affichée dans la PR). La production n'est pas touchée à cette étape.
+4. Une fois la prévisualisation validée, fusionner la PR vers `develop`, puis ouvrir une seconde PR `develop` → `main` et la fusionner : **Netlify et Render redéploient alors automatiquement** le site en ligne (quelques minutes). Aucun redéploiement manuel n'est nécessaire.
+
+> **Aucune migration de base n'est requise** pour la refonte : les champs ajoutés aux créances (`nb_factures`, `retard_max`) existent déjà dans la vue `v_creances_par_client`. En cas de build rouge sur Netlify, le site en ligne continue d'être servi par le dernier déploiement réussi : il suffit de corriger la branche, de pousser à nouveau et de fusionner ensuite.
 
 ---
 
@@ -709,6 +748,9 @@ Déjà en place :
 | `ERR_MODULE_NOT_FOUND` au démarrage | Un fichier importé n'existe pas ou son nom diffère (majuscules, faute de frappe). Le message donne le chemin à vérifier. Dans les imports de fichiers du projet, l'extension `.js` est obligatoire. |
 | `Connexion impossible` au démarrage | Mauvais identifiants dans `.env`, base `cashpilot` absente ou PostgreSQL arrêté. |
 | `JWT_SECRET manquant ou trop court` | Ajouter un secret d'au moins 32 caractères dans `.env`, puis redémarrer. |
+| `DATABASE_URL` perdue | En local, laissez-la vide : `src/config/db.js` reconstruit la connexion depuis `DB_*`. Pour Neon, copiez la *Connection string* depuis le tableau de bord Neon. |
+| `The server does not support SSL connections` | Votre PostgreSQL local n'active pas SSL : ne mettez pas `DB_SSL=true` et n'ajoutez pas `?sslmode=require` à `DATABASE_URL` en local. |
+| PowerShell : `npm.ps1` désactivé | Utilisez `npm.cmd` à la place de `npm`. |
 | `EPROTO ... WRONG_VERSION_NUMBER` dans Thunder Client | L'adresse commence par `https://` alors que le serveur local est en `http://`. |
 | `409 Aucun solde enregistré` | Enregistrer un solde (`POST /api/tresorerie/solde`, ou le formulaire du tableau de bord). |
 | `Failed to resolve import "./index.css"` | `main.jsx` contient encore le code d'origine de Vite : le remplacer. |
@@ -718,7 +760,7 @@ Déjà en place :
 | 401 après avoir recréé la base | Les anciens jetons sont invalides : se reconnecter. |
 | Numéros de facture qui sautent (1, 3...) | Normal avec PostgreSQL : un `INSERT` refusé consomme un numéro de séquence. |
 | Pas d'email reçu en développement | Ethereal est un faux serveur : ouvrir l'URL d'aperçu renvoyée par `/api/relances/executer`. Il faut une connexion Internet. |
-| Polices différentes de celles prévues | Les polices viennent de Google Fonts : connexion Internet nécessaire. |
+| Police différente selon l'ordinateur | Normal : Arial est une police système (aucune police n'est téléchargée avec le site). |
 | Docker : la base est vide au démarrage | `schema.sql` n'est lu qu'à la première création du volume : `docker compose down -v`, puis `docker compose up --build`. |
 | Docker : port déjà utilisé | Un autre programme (par exemple PostgreSQL ou l'API lancés hors Docker) occupe le port : l'arrêter avant `docker compose up`. |
 | Docker : modification du code non prise en compte | L'image est construite une fois : relancer avec `docker compose up --build`. |
@@ -738,7 +780,7 @@ Déjà en place :
 Ressources réutilisables :
 
 - Appels API : `api(chemin, { methode, corps })` et `useApi(chemin)`.
-- Composants : `Modal`, `Graphiques.jsx` (courbe, barres, anneau).
+- Composants : `Modal`, `Graphiques.jsx` (courbe de trésorerie, barres hebdomadaires, barres clients et anneau de répartition — ces deux derniers ne sont plus utilisés par le dashboard, remplacés par les anneaux CSS et la liste « Top créances »).
 - Formats : `fcfa`, `nombreFr`, `dateCourte`, `dateLongue`, `pourcent`, `pluriel` (`utils/format.js`).
 - Classes CSS : `.entete-page`, `.panneau`, `.tableau`, `.badge-retard` / `.badge-attente` / `.badge-payee` / `.badge-annulee`, `.champ`, `.bouton-principal` / `.bouton-secondaire` / `.bouton-danger`, `.notice`, `.message-erreur`, `.etat-vide`, `.segment`, `.recherche`.
 - Droits : `const { peutModifier, estProprietaire } = useAuth()` pour masquer les boutons d'écriture aux lecteurs.

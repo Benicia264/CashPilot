@@ -18,7 +18,7 @@ export default (err, req, res, next) => {
     // erreur levée par le trigger SQL (dernier filet de sécurité)
     return res.status(409).json({ erreur: err.original.message });
   }
-  const statut = err.statut || 500;
+  const statut = err.statut || err.status || 500;
   if (statut === 500) console.error(err);
   res
     .status(statut)

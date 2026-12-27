@@ -213,7 +213,7 @@ export default function TresoreriePage() {
                 type="button"
                 className={scenario === valeur ? 'actif' : ''}
                 onClick={() => setScenario(valeur)}
-                style={{ padding: '0.4rem 1rem', cursor: 'pointer', border: 'none', background: scenario === valeur ? '#057a55' : '#efede7', color: scenario === valeur ? '#fff' : '#1d2128', borderRadius: '8px', fontWeight: 600 }}
+                style={{ padding: '0.4rem 1rem', cursor: 'pointer', border: 'none', background: scenario === valeur ? 'var(--or)' : 'var(--ivoire-2)', color: scenario === valeur ? 'var(--nuit-950)' : 'var(--nuit-900)', borderRadius: '8px', fontWeight: 600 }}
               >
                 {libelle}
               </button>
@@ -247,12 +247,12 @@ export default function TresoreriePage() {
         ) : (
           <>
             {p.alertes.length > 0 ? (
-              <div className="d-alerte" style={{ background: '#fef2f2', color: '#b91c1c', padding: '1rem', borderRadius: '10px', display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.5rem', fontWeight: 600 }}>
+              <div className="d-alerte" style={{ background: 'var(--brique-pale)', color: 'var(--brique)', padding: '1rem', borderRadius: '10px', display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.5rem', fontWeight: 600 }}>
                 <TriangleAlert size={18} />
                 <span>{p.alertes[0]}</span>
               </div>
             ) : (
-              <div className="d-alerte ok" style={{ background: '#e6f4ea', color: '#0d543a', padding: '1rem', borderRadius: '10px', marginBottom: '1.5rem', fontWeight: 600 }}>
+              <div className="d-alerte ok" style={{ background: 'var(--vert-pale)', color: 'var(--vert-fonce)', padding: '1rem', borderRadius: '10px', marginBottom: '1.5rem', fontWeight: 600 }}>
                 Aucun découvert prévu sur les 90 prochains jours.
               </div>
             )}
@@ -265,12 +265,12 @@ export default function TresoreriePage() {
             {/* Horizons de trésorerie */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem', marginTop: '2rem' }}>
               {p.horizons.map((h) => (
-                <div key={h.jours} className="panneau" style={{ background: '#f8f7f3', padding: '1.25rem', border: '1px solid #e7e4da', borderRadius: '12px' }}>
+                <div key={h.jours} className="panneau" style={{ background: 'var(--ivoire)', padding: '1.25rem', border: '1px solid var(--ligne)', borderRadius: '12px' }}>
                   <span className="muted" style={{ fontSize: '0.85rem' }}>À {h.jours} jours ({dateCourte(h.dateFin)})</span>
-                  <div style={{ fontSize: '1.4rem', fontWeight: 'bold', fontFamily: 'Sora, sans-serif', margin: '0.5rem 0', color: h.soldePrevu < 0 ? '#b91c1c' : '#0b1530' }}>
+                  <div style={{ fontSize: '1.4rem', fontWeight: 'bold', fontFamily: "Arial, 'Helvetica Neue', Helvetica, sans-serif", margin: '0.5rem 0', color: h.soldePrevu < 0 ? 'var(--brique)' : 'var(--nuit-900)' }}>
                     {fcfa(h.soldePrevu)}
                   </div>
-                  <span style={{ fontSize: '0.78rem', color: '#667080' }}>
+                  <span style={{ fontSize: '0.78rem', color: 'var(--texte-secondaire)' }}>
                     Min. prévu : {fcfa(h.soldeMinimum)}
                   </span>
                 </div>
@@ -308,7 +308,7 @@ export default function TresoreriePage() {
                     <td>{dateCourte(m.datePrevue)}</td>
                     <td style={{ textTransform: 'capitalize' }}>{m.recurrence}</td>
                     <td className="nombre">
-                      <strong style={{ color: m.type === 'recette' ? '#057a55' : '#b91c1c' }}>
+                      <strong style={{ color: m.type === 'recette' ? 'var(--bronze)' : 'var(--brique)' }}>
                         {m.type === 'recette' ? '+' : '-'}{fcfa(m.montant)}
                       </strong>
                     </td>
@@ -316,7 +316,7 @@ export default function TresoreriePage() {
                       {peutModifier && (
                         <button
                           onClick={() => supprimerMvt(m.id)}
-                          style={{ background: 'transparent', border: 'none', cursor: 'pointer', color: '#b91c1c' }}
+                          style={{ background: 'transparent', border: 'none', cursor: 'pointer', color: 'var(--brique)' }}
                           title="Supprimer"
                         >
                           <Trash2 size={17} />
