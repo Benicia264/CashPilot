@@ -62,7 +62,7 @@ export const statuts = (entrepriseId) =>
 
 export const creancesParClient = (entrepriseId) =>
   requeter(
-    `SELECT nom, total_du
+    `SELECT nom, total_du, nb_factures, retard_max
      FROM v_creances_par_client
      WHERE entreprise_id = :eid
      ORDER BY total_du DESC`,

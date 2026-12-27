@@ -1,3 +1,8 @@
+/* ==========================================================================
+   CashPilot : Modale, recherche, listes & interactions de pages
+   Identité « Atelier » : en-tête ivoire, filet or, survol doux.
+   ========================================================================== */
+
 /* ---------- Fenêtre modale ---------- */
 .modal-fond {
   position: fixed;
@@ -6,7 +11,8 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  background: rgba(13, 13, 56, 0.55);
+  background: rgba(14, 11, 10, 0.62);
+  backdrop-filter: blur(6px);
   animation: fondu 0.2s ease-out both;
 }
 
@@ -14,36 +20,78 @@
   width: 100%;
   max-height: 92dvh;
   overflow-y: auto;
+  border: 1px solid var(--ligne);
   border-radius: 22px 22px 0 0;
-  background: #fff;
+  background: var(--cp-surface);
+  box-shadow: var(--ombre-l);
   animation: feuille-monte 0.3s var(--ease) both;
 }
 
 .modal-entete {
   position: sticky;
   top: 0;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 1.1rem 1.4rem 0.6rem;
-  background: #fff;
+  gap: 1rem;
+  padding: 1.05rem 1.4rem 0.95rem;
+  border-bottom: 1px solid var(--ligne);
+  background: var(--ivoire-2);
+}
+
+.modal-entete::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 64px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--bronze), var(--or));
 }
 
 .modal-entete h2 {
   margin: 0;
-  font-size: 1.15rem;
+  font-size: 1.12rem;
+  font-weight: 700;
   letter-spacing: -0.02em;
 }
 
-.modal-corps {
-  padding: 0.6rem 1.4rem calc(1.4rem + env(safe-area-inset-bottom));
+.modal-entete .bouton-icone {
+  flex: none;
+  color: var(--cp-encre-douce);
+}
+
+.modal-entete .bouton-icone:hover {
+  background: var(--cp-surface);
+  color: var(--nuit-900);
+}
+
+.modal-corps,
+.modal form {
+  padding: 1.25rem 1.4rem calc(1.4rem + env(safe-area-inset-bottom));
 }
 
 .modal-actions {
   display: flex;
   justify-content: flex-end;
   gap: 0.6rem;
-  margin-top: 0.4rem;
+  margin-top: 0.5rem;
+}
+
+@keyframes fondu {
+  from { opacity: 0; }
+}
+
+@keyframes feuille-monte {
+  from { transform: translateY(100%); }
+}
+
+@keyframes modal-entree {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
 }
 
 @media (min-width: 640px) {
@@ -53,46 +101,53 @@
   }
 
   .modal {
-    width: 480px;
-    border-radius: 20px;
+    width: min(520px, 100%);
+    max-height: 88dvh;
+    border-radius: var(--r-l);
     animation: modal-entree 0.25s var(--ease) both;
   }
-}
 
-@keyframes modal-entree {
-  from {
-    opacity: 0;
-    transform: translateY(10px) scale(0.98);
+  .modal-entete {
+    padding: 1.25rem 1.5rem;
+  }
+
+  .modal-corps,
+  .modal form {
+    padding: 1.5rem;
   }
 }
 
 /* ---------- Boutons spécifiques ---------- */
 .bouton-danger {
-  background: var(--brique);
-  color: #fff;
+  background: var(--cp-danger-fond);
+  border-color: var(--cp-danger-ligne);
+  color: var(--cp-danger-encre);
 }
 
 .bouton-danger:hover:not(:disabled) {
-  background: #ad382f;
+  background: #f6d8d4;
+  border-color: var(--brique);
 }
 
 .bouton-icone.danger:hover {
-  background: var(--brique-pale);
-  color: var(--brique);
+  background: var(--cp-danger-fond);
+  color: var(--cp-danger-encre);
 }
 
 .bouton-icone:hover {
-  background: rgba(22, 22, 92, 0.07);
+  background: var(--ivoire-2);
+  color: var(--nuit-900);
 }
 
 /* ---------- Message de confirmation ---------- */
 .notice {
   margin-bottom: 1rem;
-  padding: 0.7rem 0.9rem;
-  border-radius: 10px;
-  background: var(--vert-pale);
-  color: var(--vert-fonce);
-  font-size: 0.9rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--cp-attente-ligne);
+  border-radius: var(--r-s);
+  background: var(--or-pale);
+  color: var(--bronze-fonce);
+  font-size: 0.89rem;
   font-weight: 500;
   animation: page-entree 0.25s var(--ease) both;
 }
@@ -101,21 +156,28 @@
 .recherche {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.65rem;
+  width: 100%;
   max-width: 420px;
   height: 44px;
   margin-bottom: 1rem;
-  padding: 0 0.9rem;
-  border: 1px solid var(--ligne-forte);
+  padding: 0 0.95rem;
+  border: 1px solid var(--cp-ligne-forte);
   border-radius: 12px;
-  background: #fff;
-  color: #6b6f7a;
-  transition: border-color 0.15s, box-shadow 0.15s;
+  background: var(--cp-surface);
+  color: var(--cp-encre-douce);
+  box-shadow: var(--ombre-xs);
+  transition: border-color 0.16s var(--ease), box-shadow 0.16s var(--ease);
 }
 
 .recherche:focus-within {
-  border-color: var(--outremer);
-  box-shadow: 0 0 0 4px rgba(75, 71, 229, 0.14);
+  border-color: var(--bronze);
+  box-shadow: 0 0 0 4px var(--cp-or-halo);
+}
+
+.recherche svg {
+  flex: none;
+  color: var(--bronze);
 }
 
 .recherche input {
@@ -124,13 +186,18 @@
   border: 0;
   outline: none;
   background: none;
-  color: var(--anthracite-900);
+  color: var(--nuit-900);
   font: inherit;
   font-size: 16px;
 }
 
+.recherche input::placeholder {
+  color: var(--cp-encre-douce);
+}
+
 /* ---------- Liste des clients ---------- */
 .liste-clients {
+  padding: 0;
   overflow: hidden;
 }
 
@@ -139,9 +206,9 @@
   grid-template-columns: 42px minmax(0, 1.1fr) minmax(0, 1.4fr) auto auto;
   align-items: center;
   gap: 1rem;
-  padding: 0.85rem 1.2rem;
+  padding: 0.9rem 1.2rem;
   border-top: 1px solid var(--ligne);
-  transition: background-color 0.15s;
+  transition: background-color 0.16s var(--ease);
 }
 
 .ligne-client:first-child {
@@ -149,7 +216,7 @@
 }
 
 .ligne-client:hover {
-  background: #faf9f5;
+  background: var(--cp-surface-douce);
 }
 
 .initiale {
@@ -157,17 +224,24 @@
   place-items: center;
   width: 42px;
   height: 42px;
+  border: 1px solid var(--cp-or-filet);
   border-radius: 50%;
-  background: var(--outremer-pale);
-  color: var(--outremer);
+  background: var(--or-pale);
+  color: var(--bronze-fonce);
   font-family: var(--police-titre);
-  font-weight: 600;
+  font-size: 0.95rem;
+  font-weight: 700;
 }
 
 .client-id {
   display: flex;
   flex-direction: column;
   min-width: 0;
+}
+
+.client-id strong {
+  color: var(--nuit-900);
+  font-size: 0.94rem;
 }
 
 .client-id strong,
@@ -180,8 +254,8 @@
 .client-id-contact {
   display: none;
   overflow: hidden;
-  color: #6b6f7a;
-  font-size: 0.85rem;
+  color: var(--cp-encre-douce);
+  font-size: 0.83rem;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -190,8 +264,8 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  color: #6b6f7a;
-  font-size: 0.88rem;
+  color: var(--cp-encre-douce);
+  font-size: 0.87rem;
 }
 
 .actions-ligne {
@@ -201,15 +275,17 @@
 
 .liste-vide {
   margin: 0;
-  padding: 2rem 1rem;
+  padding: 2.5rem 1rem;
+  color: var(--cp-encre-douce);
+  font-size: 0.92rem;
   text-align: center;
 }
 
 @media (max-width: 760px) {
   .ligne-client {
     grid-template-columns: 42px minmax(0, 1fr) auto;
-    gap: 0.4rem 0.85rem;
-    padding: 0.85rem 1rem;
+    gap: 0.45rem 0.85rem;
+    padding: 0.9rem 1rem;
   }
 
   .client-contact {
@@ -233,29 +309,22 @@
 }
 
 /* ==========================================================================
-   ANIMATIONS DE LA LANDING PAGE (HOVER & EFFETS LÉVITATION)
+   COMPLÉMENTS D'ANIMATION DE LA LANDING PAGE
    ========================================================================== */
 
-/* Animation de base pour toutes les cartes interactives de la landing page */
-.landing-carte, 
-div[class*="carte"], 
-section[class*="carte"] {
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: transform, box-shadow;
+.landing-carte {
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
 }
 
-/* Effet de lévitation sophistiqué au survol */
-.landing-carte:hover, 
-div[class*="carte"]:hover {
-  transform: translateY(-6px) scale(1.01);
-  box-shadow: 0 20px 40px rgba(22, 22, 92, 0.08), 0 4px 12px rgba(5, 122, 85, 0.05);
+.landing-carte:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--ombre-m);
 }
 
-/* Effet d'apparition fluide (Fade-in & Slide-up) pour les sections de la landing */
 @keyframes landingEntree {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(18px);
   }
   to {
     opacity: 1;
@@ -263,27 +332,24 @@ div[class*="carte"]:hover {
   }
 }
 
-.landing-section, .hero-landing {
-  animation: landingEntree 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+.landing-section,
+.hero-landing {
+  animation: landingEntree 0.6s var(--ease) both;
 }
 
-/* Effet brillant / lumineux subtil sur les boutons principaux de la landing */
-.bouton-principal {
-  position: relative;
-  overflow: hidden;
-  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.bouton-principal:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(5, 122, 85, 0.25);
-}
-
-/* Effet zoom doux sur les icônes ou illustrations au survol */
 .landing-icon-box {
-  transition: transform 0.3s ease;
+  transition: transform 0.3s var(--ease);
 }
 
 .landing-carte:hover .landing-icon-box {
-  transform: scale(1.1) rotate(3deg);
+  transform: scale(1.08) rotate(2deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }

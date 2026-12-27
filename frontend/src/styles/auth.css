@@ -1,167 +1,427 @@
-/* =================================================================
-   CashPilot - Styles Connexion & Inscription
-   =================================================================== */
+/* ==========================================================================
+   CashPilot : Connexion & Inscription
+   Écran partagé façon « portail » : panneau bleu marine à gauche (formulaire),
+   photographie de bureau et promesse à droite.
+   ========================================================================== */
 
 .auth-page {
-  min-height: 100vh;
-  background: #f8f7f3; /* Fond ivoire Sessio */
-  display: flex;
-  flex-direction: column;
-  color: #1d2128;
-  font-family: 'Onest', system-ui, sans-serif;
+  display: grid;
+  grid-template-columns: 5% clamp(350px, 34%, 520px) 1fr;
+  min-height: 100dvh;
+  background: #dceefb url('/auth-bureau.jpg') center 62% / cover no-repeat;
+  color: var(--nuit-50);
+  font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif;
 }
 
-/* En-tête avec logo centré */
-.auth-header {
-  padding: 1.5rem 2rem;
+/* ---------- Panneau formulaire (gauche) ---------- */
+.auth-panneau {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  max-height: 100dvh;
+  overflow-y: auto;
+  padding: 2rem clamp(1.25rem, 2.5vw, 2rem) 1.5rem;
+  grid-column: 2;
+  background: linear-gradient(180deg, rgba(16, 58, 97, 0.88) 0%, rgba(7, 36, 66, 0.91) 55%, rgba(3, 22, 42, 0.95) 100%);
+}
+
+.auth-panneau-haut {
   display: flex;
   justify-content: center;
+  padding-top: clamp(3rem, 9vh, 6rem);
+}
+
+.auth-logo svg {
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.55);
 }
 
 .auth-logo {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
-  color: #0b1530;
-  font-family: 'Sora', sans-serif;
-  font-size: 1.25rem;
-  font-weight: 700;
+  gap: 0.75rem;
   text-decoration: none;
 }
 
-/* Conteneur centré pour la carte */
-.auth-conteneur {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 1.5rem 1rem 3rem;
-  width: 100%;
+.auth-logo-texte {
+  display: grid;
+  line-height: 1.2;
 }
 
-/* Carte d'authentification compacte (Max 440px) */
-.auth-carte {
-  width: 100%;
-  max-width: 440px;
-  background: #ffffff;
-  border: 1px solid #e7e4da;
-  border-radius: 20px;
-  padding: 2.25rem 2rem;
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.04);
+.auth-logo-texte strong {
+  color: #38bdf8;
+  font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.auth-logo-texte small {
+  margin-top: 0.14rem;
+  color: #8fb8dd;
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.auth-form-zone {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  width: min(430px, 88%);
+  margin-inline: auto;
+  padding: 2.5rem 0;
 }
 
 .auth-entete {
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.35rem;
   text-align: center;
 }
 
 .auth-entete h2 {
-  margin: 0 0 0.5rem;
-  font-family: 'Sora', sans-serif;
-  font-size: 1.5rem;
+  margin: 0 0 0.45rem;
+  color: #fdf6ec;
+  font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+  font-size: 1.02rem;
   font-weight: 700;
-  color: #0b1530;
+  letter-spacing: 0.01em;
 }
 
 .auth-soustitre {
   margin: 0;
-  color: #667080;
-  font-size: 0.92rem;
-  line-height: 1.5;
+  color: #a9c8e8;
+  font-size: 0.86rem;
+  line-height: 1.55;
 }
 
-/* Champs de formulaires */
-.champ {
+.auth-entete::after {
+  content: '';
+  display: block;
+  width: 78%;
+  height: 1px;
+  margin: 1.35rem auto 0;
+  background: rgba(191, 219, 248, 0.45);
+}
+
+.auth-corps form {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
-  margin-bottom: 1.1rem;
+  gap: 1.15rem;
 }
 
-.champ label {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #2b3342;
+.auth-corps form.formulaire-auth-moderne {
+  gap: 1.05rem;
 }
 
-.champ input {
-  height: 44px;
-  padding: 0 0.9rem;
-  border: 1px solid #d6d2c6;
-  border-radius: 10px;
-  background: #ffffff;
-  color: #1d2128;
-  font-size: 0.95rem;
-  transition: border-color 0.15s, box-shadow 0.15s;
+.auth-corps form.formulaire-auth-moderne .champ input {
+  height: 40px;
 }
 
-.champ input:focus {
-  outline: none;
-  border-color: #057a55;
-  box-shadow: 0 0 0 3px rgba(5, 122, 85, 0.12);
+/* ---------- Champs façon « ligne » ---------- */
+.auth-page .champ {
+  gap: 0.45rem;
+  margin-bottom: 0;
 }
 
-.champ input::placeholder {
-  color: #a0a6b2;
+.auth-page .champ label {
+  color: #e8f3fd;
+  font-size: 0.71rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
-.aide {
-  font-size: 0.78rem;
-  color: #667080;
+.champ-saisie {
+  position: relative;
+  display: flex;
+  align-items: center;
 }
 
-/* Bouton Vert Sapin Sessio */
-.auth-carte .bouton-principal {
-  background: #057a55 !important;
-  color: #ffffff !important;
-  border: none;
-  border-radius: 10px;
-  font-weight: 600;
-  height: 46px;
+.champ-saisie > svg {
+  position: absolute;
+  left: 0.1rem;
+  z-index: 1;
+  color: #38bdf8;
+  pointer-events: none;
+}
+
+.auth-page .champ input {
   width: 100%;
-  margin-top: 0.5rem;
-  cursor: pointer;
-  transition: background 0.18s ease;
+  height: 44px;
+  padding: 0 0.25rem 0 2.1rem;
+  border: 0;
+  border-bottom: 1px solid rgba(191, 219, 248, 0.45);
+  border-radius: 0;
+  background: transparent;
+  color: #fdf6ec;
+  font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.18s var(--ease), box-shadow 0.18s var(--ease);
 }
 
-.auth-carte .bouton-principal:hover:not(:disabled) {
-  background: #046244 !important;
+.auth-page .champ input::placeholder {
+  color: #84a9c9;
 }
 
-/* Pied de carte (Lien inscription/connexion) */
+.auth-page .champ input:hover {
+  border-bottom-color: rgba(125, 211, 252, 0.85);
+}
+
+.auth-page .champ input:focus {
+  border-bottom-color: #38bdf8;
+  background: transparent;
+  box-shadow: 0 1px 0 0 #29b6f6;
+}
+
+.auth-page .aide {
+  color: #8fb8dd;
+  font-size: 0.76rem;
+}
+
+.auth-page .message-erreur {
+  margin-bottom: 0;
+  border-radius: 10px;
+}
+
+.auth-page .bouton-principal {
+  width: 100%;
+  height: 42px;
+  margin-top: 0.35rem;
+  border: 1px solid #009fe0;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #14b8f9 0%, #009fe3 100%);
+  color: #fff;
+  box-shadow: 0 10px 24px -10px rgba(0, 159, 227, 0.65);
+  font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.auth-page .bouton-principal:hover:not(:disabled) {
+  background: linear-gradient(180deg, #38c6fb 0%, #0aa9ec 100%);
+  color: #fff;
+  box-shadow: 0 14px 28px -10px rgba(0, 159, 227, 0.75);
+}
+
+.auth-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  margin: 0.15rem 0 0;
+  color: #8fb8dd;
+  font-size: 0.78rem;
+}
+
+.auth-note svg {
+  color: #38bdf8;
+  flex: none;
+}
+
+/* ---------- Pied du panneau ---------- */
 .auth-pied {
-  margin-top: 1.5rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid #e7e4da;
-  text-align: center;
+  margin-top: 1.7rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid rgba(191, 219, 248, 0.22);
+  color: #a9c8e8;
   font-size: 0.88rem;
-  color: #667080;
+  text-align: center;
 }
 
 .auth-pied a {
-  color: #057a55;
-  font-weight: 600;
+  color: #38bdf8;
+  font-weight: 700;
   text-decoration: none;
 }
 
 .auth-pied a:hover {
+  color: #38bdf8;
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-/* Lien retour à l'accueil */
 .auth-retour {
-  margin-top: 1.5rem;
   text-align: center;
 }
 
 .auth-retour a {
-  color: #667080;
-  font-size: 0.88rem;
-  text-decoration: none;
+  color: #8fb8dd;
+  font-size: 0.83rem;
   font-weight: 500;
+  text-decoration: none;
+  transition: color 0.16s var(--ease);
 }
 
 .auth-retour a:hover {
-  color: #0b1530;
+  color: #38bdf8;
+}
+
+/* ---------- Panneau visuel (droite) ---------- */
+.auth-visuel {
+  position: relative;
+  min-height: 100dvh;
+  overflow: hidden;
+  grid-column: 3;
+  background: transparent;
+}
+
+.auth-visuel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(233, 244, 252, 0.92) 0%, rgba(233, 244, 252, 0.62) 34%, rgba(233, 244, 252, 0.18) 54%, rgba(233, 244, 252, 0) 68%),
+    linear-gradient(90deg, rgba(233, 244, 252, 0.3), rgba(233, 244, 252, 0) 45%);
+}
+
+.auth-visuel-contenu {
+  position: relative;
+  z-index: 1;
+  width: min(640px, 100%);
+  margin-left: auto;
+  padding: clamp(3.5rem, 15vh, 10rem) clamp(2rem, 6vw, 5rem) 2rem 2rem;
+  text-align: right;
+}
+
+.auth-surtitre {
+  margin: 0 0 1rem;
+  color: #009fe3;
+  font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.auth-accroche {
+  margin: 0;
+  font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+  font-size: clamp(1.85rem, 2.35vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.auth-accroche span {
+  display: block;
+  white-space: nowrap;
+}
+
+.auth-accroche-or {
+  color: #009fe3;
+}
+
+.auth-accroche-nuit {
+  color: #0a2e52;
+}
+
+.auth-filet {
+  width: min(520px, 88%);
+  height: 2px;
+  margin: 1.4rem 0 1.15rem auto;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #00a9e0 45%, #0a4d8f);
+}
+
+.auth-attentes {
+  margin-top: clamp(1.5rem, 4vh, 2.5rem);
+}
+
+.auth-attentes strong {
+  display: block;
+  margin-bottom: 0.55rem;
+  color: #123a5f;
+  font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.auth-attentes ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.auth-attentes li {
+  padding: 0.1rem 0;
+  color: #33506e;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.auth-attentes-fin {
+  margin: 0.85rem 0 0;
+  color: #123a5f;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+/* ---------- Tablette & mobile : photo en bandeau, formulaire dessous ---------- */
+@media (max-width: 900px) {
+  .auth-page {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .auth-visuel {
+    order: -1;
+    min-height: 0;
+    height: 252px;
+    flex: none;
+    background-position: center 62%;
+  }
+
+  .auth-visuel-contenu {
+    padding: 1.6rem 1.5rem 1.25rem;
+  }
+
+  .auth-surtitre {
+    margin-bottom: 0.55rem;
+    font-size: 0.64rem;
+  }
+
+  .auth-accroche {
+    font-size: clamp(1.3rem, 5.5vw, 1.75rem);
+  }
+
+  .auth-accroche span {
+    white-space: normal;
+  }
+
+  .auth-filet {
+    margin: 0.85rem 0 0.7rem auto;
+  }
+
+  .auth-attentes strong,
+  .auth-attentes li,
+  .auth-attentes-fin {
+    display: none;
+  }
+
+  .auth-panneau {
+    flex: 1;
+    min-height: 0;
+    max-height: none;
+    padding: 1.75rem 1.25rem 1.5rem;
+  }
+
+  .auth-form-zone {
+    padding: 2rem 0 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }

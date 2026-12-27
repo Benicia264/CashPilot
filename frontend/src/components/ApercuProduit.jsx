@@ -3,7 +3,7 @@ import React from 'react';
 export default function ApercuProduit() {
   return (
     <div className="fenetre">
-      <div className="ap-carte-main">
+      <div className="ap-carte-main" data-tilt>
         <div className="ap-entete-simple">
           <span className="ap-titre-leger">Trésorerie à 90 jours</span>
           <span className="ap-tag-exemple">Exemple</span>

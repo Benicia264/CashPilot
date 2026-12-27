@@ -110,7 +110,7 @@ const intentions = [
       const lignes = donnees.map(
         (c) =>
           `${c.nom} : ${c.payees} payée(s), ${c.partielles} partielle(s), ${c.impayees} impayée(s)` +
-          (Number(c.reste) > 0 ? ` — reste ${montant(c.reste)}` : ' — à jour ✅')
+          (Number(c.reste) > 0 ? `, reste ${montant(c.reste)}` : ', à jour ✅')
       );
       return { reponse: 'Situation des clients :\n' + lignes.join('\n'), donnees };
     },

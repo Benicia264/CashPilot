@@ -120,15 +120,15 @@ export default function RelancesPage() {
       </div>
 
       {/* Onglets de navigation */}
-      <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1.5rem', borderBottom: '1px solid #e7e4da', paddingBottom: '0.5rem' }}>
+      <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1.5rem', borderBottom: '1px solid var(--ligne)', paddingBottom: '0.5rem' }}>
         <button
           type="button"
           onClick={() => setOnglet('historique')}
           style={{
             padding: '0.5rem 1rem',
             border: 'none',
-            background: onglet === 'historique' ? '#057a55' : 'transparent',
-            color: onglet === 'historique' ? '#fff' : '#1d2128',
+            background: onglet === 'historique' ? 'var(--or)' : 'transparent',
+            color: onglet === 'historique' ? 'var(--nuit-950)' : 'var(--nuit-900)',
             borderRadius: '6px',
             fontWeight: 600,
             cursor: 'pointer',
@@ -142,8 +142,8 @@ export default function RelancesPage() {
           style={{
             padding: '0.5rem 1rem',
             border: 'none',
-            background: onglet === 'regles' ? '#057a55' : 'transparent',
-            color: onglet === 'regles' ? '#fff' : '#1d2128',
+            background: onglet === 'regles' ? 'var(--or)' : 'transparent',
+            color: onglet === 'regles' ? 'var(--nuit-950)' : 'var(--nuit-900)',
             borderRadius: '6px',
             fontWeight: 600,
             cursor: 'pointer',
@@ -155,13 +155,13 @@ export default function RelancesPage() {
 
       {/* Rapport d'exécution */}
       {bilanExec && (
-        <div className="panneau" style={{ marginBottom: '1.5rem', padding: '1rem 1.25rem', background: '#e6f4ea', border: '1px solid #b7e4c7' }}>
-          <strong style={{ color: '#0d543a' }}>Résultat de la génération :</strong>
-          <ul style={{ margin: '0.5rem 0 0 1.25rem', color: '#0d543a', fontSize: '0.9rem' }}>
+        <div className="panneau" style={{ marginBottom: '1.5rem', padding: '1rem 1.25rem', background: 'var(--vert-pale)', border: '1px solid #c3e6d1' }}>
+          <strong style={{ color: 'var(--vert-fonce)' }}>Résultat de la génération :</strong>
+          <ul style={{ margin: '0.5rem 0 0 1.25rem', color: 'var(--vert-fonce)', fontSize: '0.9rem' }}>
             <li>{bilanExec.envoyees.length} relance(s) envoyée(s) par email</li>
             <li>{bilanExec.aEnvoyer.length} relance(s) prêtes pour WhatsApp</li>
             {bilanExec.ignorees.length > 0 && <li>{bilanExec.ignorees.length} facture(s) ignorée(s) (contact manquant)</li>}
-            {bilanExec.echecs.length > 0 && <li style={{ color: '#b91c1c' }}>{bilanExec.echecs.length} échec(s)</li>}
+            {bilanExec.echecs.length > 0 && <li style={{ color: 'var(--brique)' }}>{bilanExec.echecs.length} échec(s)</li>}
           </ul>
         </div>
       )}
@@ -225,7 +225,7 @@ export default function RelancesPage() {
                                 type="button"
                                 onClick={() => renvoyerRelance(r.id)}
                                 className="bouton bouton-secondaire"
-                                style={{ padding: '0.35rem 0.75rem', fontSize: '0.8rem', color: '#b91c1c' }}
+                                style={{ padding: '0.35rem 0.75rem', fontSize: '0.8rem', color: 'var(--brique)' }}
                               >
                                 Réessayer
                               </button>
@@ -288,11 +288,11 @@ export default function RelancesPage() {
                     id="msgModele"
                     rows="3"
                     required
-                    style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #d1d5db', fontFamily: 'inherit' }}
+                    style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--ligne-forte)', fontFamily: 'inherit' }}
                     value={nouvelleRegle.message}
                     onChange={(e) => setNouvelleRegle({ ...nouvelleRegle, message: e.target.value })}
                   />
-                  <span className="aide" style={{ fontSize: '0.8rem', color: '#667080', display: 'block', marginTop: '0.25rem' }}>
+                  <span className="aide" style={{ fontSize: '0.8rem', color: 'var(--texte-secondaire)', display: 'block', marginTop: '0.25rem' }}>
                     Variables : <code>{'{client}'}</code>, <code>{'{numero}'}</code>, <code>{'{reste}'}</code>, <code>{'{echeance}'}</code>, <code>{'{jours}'}</code>
                   </span>
                 </div>
@@ -322,7 +322,7 @@ export default function RelancesPage() {
                             <button
                               type="button"
                               onClick={() => supprimerRegle(rg.id)}
-                              style={{ background: 'transparent', border: 'none', cursor: 'pointer', color: '#b91c1c' }}
+                              style={{ background: 'transparent', border: 'none', cursor: 'pointer', color: 'var(--brique)' }}
                               title="Supprimer la règle"
                             >
                               <Trash2 size={17} />

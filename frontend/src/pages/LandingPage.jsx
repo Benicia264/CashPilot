@@ -1,18 +1,91 @@
-import { Link } from 'react-router-dom'; 
-import { KeyRound, Lock, Users } from 'lucide-react'; 
-import Marque from '../components/Marque.jsx'; 
-import ApercuProduit from '../components/ApercuProduit.jsx'; 
-import '../styles/landing.css'; 
+import { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
+import { KeyRound, Lock, Users } from 'lucide-react';
+import Marque from '../components/Marque.jsx';
+import ApercuProduit from '../components/ApercuProduit.jsx';
+import '../styles/landing.css';
 
-export default function LandingPage() { 
-  return ( 
-    <div className="landing"> 
-      {/* ---------- En-tête / Nav 100% Claire & Visible ---------- */}
+// Animations pointeur fines uniquement, et jamais si l'utilisateur préfère le mouvement réduit
+const pointeurFinActif = () =>
+  window.matchMedia('(pointer: fine)').matches &&
+  !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Bouton magnétique : glisse légèrement vers le curseur, revient en douceur au départ
+function LienMagnetique({ to, className, children }) {
+  const ref = useRef(null);
+
+  const bouge = (evenement) => {
+    const element = ref.current;
+    if (!element || !pointeurFinActif()) return;
+    const rect = element.getBoundingClientRect();
+    const x = Math.max(-14, Math.min(14, (evenement.clientX - (rect.left + rect.width / 2)) * 0.35));
+    const y = Math.max(-10, Math.min(10, (evenement.clientY - (rect.top + rect.height / 2)) * 0.35));
+    element.style.transform = `translate(${x}px, ${y}px)`;
+  };
+
+  const reinitialise = () => {
+    if (ref.current) ref.current.style.transform = '';
+  };
+
+  return (
+    <Link
+      ref={ref}
+      to={to}
+      className={className}
+      onMouseMove={bouge}
+      onMouseLeave={reinitialise}
+      onBlur={reinitialise}
+    >
+      {children}
+    </Link>
+  );
+}
+
+export default function LandingPage() {
+  const racineRef = useRef(null);
+
+  // Cartes inclinables : rotation 3D douce qui suit le curseur sur les éléments [data-tilt]
+  useEffect(() => {
+    if (!pointeurFinActif()) return undefined;
+    const elements = racineRef.current?.querySelectorAll('[data-tilt]') ?? [];
+    const nettoyages = [];
+
+    elements.forEach((element) => {
+      const bouge = (evenement) => {
+        const rect = element.getBoundingClientRect();
+        const px = (evenement.clientX - rect.left) / rect.width - 0.5;
+        const py = (evenement.clientY - rect.top) / rect.height - 0.5;
+        element.style.transform =
+          `perspective(900px) rotateX(${(-py * 7).toFixed(2)}deg) ` +
+          `rotateY(${(px * 9).toFixed(2)}deg) translateY(-4px)`;
+      };
+      const reinitialise = () => {
+        element.style.transform = '';
+      };
+      element.addEventListener('pointermove', bouge);
+      element.addEventListener('pointerleave', reinitialise);
+      nettoyages.push(() => {
+        element.removeEventListener('pointermove', bouge);
+        element.removeEventListener('pointerleave', reinitialise);
+        element.style.transform = '';
+      });
+    });
+
+    return () => nettoyages.forEach((nettoyage) => nettoyage());
+  }, []);
+
+  return (
+    <div className="landing" ref={racineRef}>
+      <div className="l-hero-ecran">
+      {/* ---------- En-tête bleu marine, aligné sur les pages d'authentification ---------- */}
       <header className="l-entete"> 
         <div className="l-conteneur l-entete-contenu"> 
-          <Link to="/" className="l-logo"> 
-            <Marque taille={28} /> 
-            <span className="l-logo-texte">CashPilot</span> 
+          <Link to="/" className="l-logo">
+            <Marque taille={36} bleu />
+            <span className="l-logo-texte">
+              <strong>CashPilot</strong>
+              <small>Gestion de trésorerie</small>
+            </span>
           </Link> 
 
           <nav className="l-nav" aria-label="Sections de la page"> 
@@ -25,61 +98,67 @@ export default function LandingPage() {
             <Link className="l-lien" to="/connexion"> 
               Se connecter 
             </Link> 
-            <Link className="bouton bouton-accent" to="/inscription"> 
-              Créer mon compte 
-            </Link> 
+            <LienMagnetique className="bouton bouton-accent" to="/inscription">
+              Créer mon compte
+            </LienMagnetique>
           </div> 
         </div> 
       </header> 
 
-      <main> 
-        {/* ---------- Hero Section ---------- */}
-        <section className="l-hero"> 
-          <div className="l-conteneur"> 
-            <div className="l-hero-texte"> 
-              <h1>Sachez dès aujourd'hui si votre caisse tiendra le mois prochain.</h1> 
-              <p className="l-chapeau"> 
-                CashPilot suit vos factures, relance les clients qui tardent à payer et prévoit 
-                votre trésorerie à 30, 60 et 90 jours. Conçu pour les petites entreprises. 
+      {/* ---------- Hero plein écran façon connexion ---------- */}
+        <section className="l-hero">
+          <div className="l-hero-panneau">
+              <p className="l-surtitre">Trésorerie des PME · Montants en FCFA</p>
+
+              <h1>
+                <span className="l-accroche-bleu">Relancez vos clients,</span>
+                <span className="l-accroche-clair">sécurisez votre cash.</span>
+              </h1>
+              <div className="l-hero-filet" aria-hidden="true" />
+              <p className="l-chapeau">
+                Vos factures en retard ne devraient plus dicter votre trésorerie. CashPilot suit
+                qui vous doit, relance vos clients par email et WhatsApp, et vous prévient avant
+                que le découvert n'arrive — à 30, 60 et 90 jours.
               </p> 
               <div className="l-actions-hero"> 
-                <Link className="bouton bouton-accent bouton-grand" to="/inscription"> 
-                  Créer mon compte 
-                </Link> 
+                <LienMagnetique className="bouton bouton-accent bouton-grand" to="/inscription">
+                  Créer mon compte
+                </LienMagnetique>
                 <Link className="bouton bouton-secondaire bouton-grand" to="/connexion"> 
                   Se connecter 
                 </Link> 
               </div> 
-              <p className="l-note">Montants en FCFA. Relances par email et par WhatsApp.</p> 
-            </div> 
+              <p className="l-note">Votre première facture suffit pour démarrer.</p>
+            </div>
 
-            <div className="l-hero-apercu"> 
-              <ApercuProduit /> 
-            </div> 
-          </div> 
-        </section> 
+          <div className="l-hero-apercu">
+              <ApercuProduit />
+            </div>
+        </section>
+      </div>
 
+      <main>
         {/* ---------- Bento Grid Fonctionnalités ---------- */}
         <section id="fonctions" className="l-fonctions"> 
           <div className="l-conteneur"> 
             <div className="l-intro"> 
-              <h2>Tout pour piloter votre trésorerie, rien de superflu.</h2> 
-              <p> 
-                Une entreprise qui vend bien peut quand même manquer d'argent : les factures 
-                arrivent en retard, les charges, elles, tombent à date fixe. CashPilot rassemble 
-                tout au même endroit et vous prévient à temps. 
-              </p> 
+              <h2>Tout pour veiller sur votre cash, rien de superflu.</h2>
+              <p>
+                Une entreprise peut vendre tous les jours… et manquer d'argent à la fin du mois :
+                les clients paient en retard, les charges, elles, tombent à date fixe. CashPilot
+                rassemble tout au même endroit et vous prévient avant qu'il ne soit trop tard.
+              </p>
             </div> 
 
             <div className="l-bento"> 
-              <article className="l-tuile l-tuile-large"> 
-                <div> 
-                  <h3>Sachez qui vous doit, et depuis quand</h3> 
-                  <p> 
-                    Chaque facture a un statut calculé automatiquement : en attente, en retard, 
-                    payée ou annulée. 
-                  </p> 
-                </div> 
+              <article className="l-tuile l-tuile-large" data-tilt>
+                <div>
+                  <h3>Qui vous doit, et depuis quand — d'un coup d'œil</h3>
+                  <p>
+                    Fini le tableur à jour le dimanche soir : chaque facture reçoit son statut
+                    automatiquement, en attente, en retard, payée ou annulée.
+                  </p>
+                </div>
                 <div className="l-tuile-visuel"> 
                   <div className="mv-ligne"> 
                     <span className="mv-initiale">B</span> 
@@ -106,13 +185,14 @@ export default function LandingPage() {
                 </div> 
               </article> 
 
-              <article className="l-tuile"> 
-                <div> 
-                  <h3>Relances prêtes en un clic</h3> 
-                  <p> 
-                    Par WhatsApp, le message est déjà rédigé avec le montant exact et le retard. 
-                  </p> 
-                </div> 
+              <article className="l-tuile" data-tilt>
+                <div>
+                  <h3>Relances prêtes en un clic</h3>
+                  <p>
+                    Le message WhatsApp est déjà rédigé — montant exact, retard exact. Vous
+                    relisez, vous envoyez.
+                  </p>
+                </div>
                 <div className="l-tuile-visuel"> 
                   <div className="mv-message"> 
                     <p className="mv-message-titre">Prêt à envoyer à Cabinet Okemba</p> 
@@ -130,64 +210,68 @@ export default function LandingPage() {
         {/* ---------- Étapes ---------- */}
         <section id="etapes" className="l-etapes"> 
           <div className="l-conteneur"> 
-            <h2>Prêt en trois étapes</h2> 
-            <ol className="l-etapes-liste"> 
-              <li> 
-                <h3>Créez votre compte</h3> 
-                <p>Renseignez votre entreprise, puis ajoutez vos clients.</p> 
-              </li> 
-              <li> 
-                <h3>Enregistrez vos factures</h3> 
-                <p>Saisissez vos factures et vos paiements au fil de l'eau.</p> 
-              </li> 
-              <li> 
-                <h3>Laissez CashPilot suivre</h3> 
-                <p>Statuts, relances et prévisions se mettent à jour pour vous.</p> 
-              </li> 
-            </ol> 
+            <h2>Prêt en trois étapes, promis.</h2>
+            <ol className="l-etapes-liste">
+              <li data-tilt>
+                <h3>Créez votre compte</h3>
+                <p>Présentez votre entreprise, ajoutez vos clients — deux minutes, pas plus.</p>
+              </li>
+              <li data-tilt>
+                <h3>Enregistrez vos factures</h3>
+                <p>Vos factures et vos paiements, au fil de l'eau, sans y penser deux fois.</p>
+              </li>
+              <li data-tilt>
+                <h3>Laissez CashPilot veiller</h3>
+                <p>Statuts, relances et prévisions se mettent à jour tout seuls, pour vous.</p>
+              </li>
+            </ol>
           </div> 
         </section> 
 
         {/* ---------- Sécurité ---------- */}
         <section id="donnees" className="l-donnees"> 
           <div className="l-conteneur"> 
-            <h2>Vos chiffres restent les vôtres.</h2> 
-            <div className="l-donnees-liste"> 
-              <div> 
-                <span className="l-donnees-icone"> 
-                  <Lock size={20} /> 
-                </span> 
-                <h3>Séparées par entreprise</h3> 
-                <p>Chaque entreprise a ses propres données, invisibles pour les autres.</p> 
-              </div> 
-              <div> 
-                <span className="l-donnees-icone"> 
-                  <Users size={20} /> 
-                </span> 
-                <h3>Trois rôles</h3> 
-                <p>Propriétaire, gestionnaire, lecteur. Le lecteur consulte sans modifier.</p> 
-              </div> 
-              <div> 
-                <span className="l-donnees-icone"> 
-                  <KeyRound size={20} /> 
-                </span> 
-                <h3>Sécurisé</h3> 
-                <p>Vos accès et données de trésorerie sont chiffrés.</p> 
-              </div> 
-            </div> 
+            <h2>Vos chiffres restent les vôtres.</h2>
+            <p className="l-donnees-chapeau">
+              Votre trésorerie raconte votre entreprise. CashPilot la garde pour vous — et pour
+              vous seuls.
+            </p>
+            <div className="l-donnees-liste">
+              <div data-tilt>
+                <span className="l-donnees-icone">
+                  <Lock size={20} />
+                </span>
+                <h3>Chaque entreprise, son espace</h3>
+                <p>Vos données sont cloisonnées par entreprise : personne d'autre ne les voit.</p>
+              </div>
+              <div data-tilt>
+                <span className="l-donnees-icone">
+                  <Users size={20} />
+                </span>
+                <h3>Trois rôles, des accès maîtrisés</h3>
+                <p>Propriétaire, gestionnaire, lecteur : chacun voit ce qu'il doit voir, le lecteur consulte sans toucher.</p>
+              </div>
+              <div data-tilt>
+                <span className="l-donnees-icone">
+                  <KeyRound size={20} />
+                </span>
+                <h3>Des accès chiffrés</h3>
+                <p>Connexions et données de trésorerie sont chiffrées, du premier clic au dernier rapport.</p>
+              </div>
+            </div>
           </div> 
         </section> 
 
         {/* ---------- CTA Final ---------- */}
         <section className="l-final"> 
           <div className="l-conteneur"> 
-            <h2>Commencez par ajouter votre première facture.</h2> 
-            <p>Créez votre compte : CashPilot s'occupe ensuite du suivi.</p> 
-            <div className="l-actions-hero"> 
-              <Link className="bouton bouton-accent bouton-grand" to="/inscription"> 
-                Créer mon compte 
-              </Link> 
-            </div> 
+            <h2>La trésorerie sereine commence par une facture.</h2>
+            <p>Créez votre compte, ajoutez la première — CashPilot s'occupe du reste.</p>
+            <div className="l-actions-hero">
+              <LienMagnetique className="bouton bouton-accent bouton-grand" to="/inscription">
+                Créer mon compte
+              </LienMagnetique>
+            </div>
           </div> 
         </section> 
       </main> 

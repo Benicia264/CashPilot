@@ -1,133 +1,184 @@
+/* ==========================================================================
+   CashPilot : Tableau de bord
+   Indicateurs à filet doré, cartes de graphiques aérées, infobulles Atelier.
+   ========================================================================== */
+
 .d-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
 }
 
-/* ---------- Indicateurs ---------- */
+/* ---------- Indicateurs clés ---------- */
 .d-grille-kpi {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
+  gap: 16px;
 }
 
 .d-indicateur {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.45rem;
   min-width: 0;
-  padding: 1.1rem 1.2rem;
+  padding: 1.25rem 1.3rem 1.15rem;
+  overflow: hidden;
   border: 1px solid var(--ligne);
-  border-radius: 16px;
-  background: #fff;
-  transition: border-color 0.18s, transform 0.2s var(--ease);
+  border-radius: var(--rayon-carte);
+  background: var(--cp-surface);
+  box-shadow: var(--ombre-s);
+  transition: border-color 0.2s var(--ease), transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+/* Filet doré discret en tête de carte */
+.d-indicateur::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--bronze) 0%, var(--or) 52%, transparent 100%);
+  opacity: 0.72;
+  transition: opacity 0.2s var(--ease);
 }
 
 .d-indicateur:hover {
-  border-color: var(--ligne-forte);
+  border-color: var(--cp-or-filet);
   transform: translateY(-2px);
+  box-shadow: var(--ombre-m);
+}
+
+.d-indicateur:hover::before {
+  opacity: 1;
 }
 
 .d-indicateur-libelle {
-  color: #6b6f7a;
-  font-size: 0.86rem;
-  font-weight: 500;
+  color: var(--cp-encre-douce);
+  font-size: 0.83rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
 }
 
 .d-indicateur strong {
+  display: block;
   color: var(--nuit-900);
   font-family: var(--police-titre);
-  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
-  font-weight: 600;
+  font-size: clamp(1.4rem, 2.3vw, 1.85rem);
+  font-weight: 700;
   line-height: 1.15;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.035em;
   font-variant-numeric: tabular-nums;
 }
 
 .d-indicateur.danger strong {
-  color: var(--brique);
+  color: var(--brique-fonce);
+}
+
+.d-indicateur.danger::before {
+  background: linear-gradient(90deg, var(--brique) 0%, var(--or) 60%, transparent 100%);
 }
 
 .d-indicateur strong small {
-  margin-left: 0.35rem;
-  color: #6b6f7a;
+  margin-left: 0.4rem;
+  color: var(--cp-encre-douce);
   font-family: var(--police-texte);
-  font-size: 0.78rem;
-  font-weight: 500;
-  letter-spacing: 0;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .d-indicateur-bas {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.2rem 0.5rem;
-  font-size: 0.8rem;
+  gap: 0.25rem 0.55rem;
+  margin-top: auto;
+  padding-top: 0.35rem;
+  font-size: 0.79rem;
+}
+
+.d-indicateur-bas .muted {
+  font-size: 0.79rem;
 }
 
 .variation {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
-  padding: 0.12rem 0.55rem;
+  padding: 0.18rem 0.6rem;
+  border: 1px solid transparent;
   border-radius: 99px;
-  font-size: 0.76rem;
+  font-family: var(--police-titre);
+  font-size: 0.74rem;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 .variation.bonne {
-  background: var(--vert-pale);
-  color: var(--vert-fonce);
+  background: var(--cp-ok-fond);
+  color: var(--cp-ok-encre);
+  border-color: var(--cp-ok-ligne);
 }
 
 .variation.mauvaise {
-  background: var(--brique-pale);
-  color: #8f2f27;
+  background: var(--cp-danger-fond);
+  color: var(--cp-danger-encre);
+  border-color: var(--cp-danger-ligne);
 }
 
 .squelette {
-  min-height: 112px;
+  min-height: 122px;
   background: var(--ivoire-2);
   border-color: transparent;
-  animation: d-pulse 1.4s ease-in-out infinite;
+  box-shadow: none;
+  animation: d-pulse 1.5s ease-in-out infinite;
+}
+
+.squelette::before {
+  display: none;
 }
 
 @keyframes d-pulse {
-  50% {
-    opacity: 0.5;
-  }
+  50% { opacity: 0.55; }
 }
 
 /* ---------- Grille des graphiques ---------- */
 .d-grille {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 14px;
+  gap: 16px;
+  margin-top: 16px;
 }
 
 .d-carte {
   min-width: 0;
-  padding: 1.1rem 1.25rem 1.25rem;
+  padding: 1.35rem 1.45rem 1.4rem;
   border: 1px solid var(--ligne);
-  border-radius: 18px;
-  background: #fff;
+  border-radius: var(--rayon-carte);
+  background: var(--cp-surface);
+  box-shadow: var(--ombre-s);
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
 }
 
-.d-tresorerie {
-  grid-column: span 7;
+.d-carte:hover {
+  border-color: var(--cp-or-filet);
+  box-shadow: var(--ombre-m);
 }
 
-.d-creances {
-  grid-column: span 5;
-}
+.d-tresorerie { grid-column: span 8; }
+.d-flux      { grid-column: span 8; }
 
-.d-repartition {
+/* Colonne droite façon maquette (agenda + anneaux + top clients) */
+.d-aside {
+  display: grid;
   grid-column: span 4;
-}
-
-.d-flux {
-  grid-column: span 8;
+  grid-row: span 2;
+  align-content: start;
+  gap: 16px;
+  min-width: 0;
 }
 
 .d-carte-entete {
@@ -135,18 +186,21 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 0.9rem;
+  margin-bottom: 1.15rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--ligne);
 }
 
 .d-carte-entete h2 {
   margin: 0;
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 .d-carte-entete p {
-  margin: 0.15rem 0 0;
+  margin: 0.2rem 0 0;
+  color: var(--cp-encre-douce);
   font-size: 0.82rem;
 }
 
@@ -159,68 +213,85 @@
 }
 
 .d-vide {
-  padding: 2rem 0;
+  padding: 2.5rem 0;
+  font-size: 0.9rem;
   text-align: center;
 }
 
+/* ---------- Alertes de projection ---------- */
+/* `!important` neutralise les fonds rouge/vert posés en style inline par
+   TresoreriePage, sans modifier le JSX. */
 .d-alerte {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  margin-bottom: 0.8rem;
-  padding: 0.65rem 0.9rem;
+  margin-bottom: 0.95rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--cp-danger-ligne);
   border-radius: 12px;
-  background: var(--brique-pale);
-  color: #8f2f27;
-  font-size: 0.88rem;
-  font-weight: 500;
+  background: var(--cp-danger-fond) !important;
+  color: var(--cp-danger-encre) !important;
+  font-size: 0.87rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.d-alerte svg {
+  flex: none;
 }
 
 .d-alerte.ok {
-  background: var(--vert-pale);
-  color: var(--vert-fonce);
+  background: var(--cp-ok-fond) !important;
+  color: var(--cp-ok-encre) !important;
+  border-color: var(--cp-ok-ligne);
 }
 
+/* ---------- Horizons de trésorerie ---------- */
 .d-horizons {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.6rem;
-  margin-top: 0.9rem;
+  gap: 0.7rem;
+  margin-top: 1rem;
 }
 
 .d-horizon {
-  padding: 0.7rem 0.85rem;
+  padding: 0.8rem 0.95rem;
+  border: 1px solid var(--ligne);
   border-radius: 12px;
   background: var(--ivoire);
 }
 
 .d-horizon span {
   display: block;
-  color: #6b6f7a;
-  font-size: 0.76rem;
+  color: var(--cp-encre-douce);
+  font-size: 0.75rem;
+  font-weight: 500;
 }
 
 .d-horizon strong {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--nuit-900);
   font-family: var(--police-titre);
-  font-size: clamp(0.8rem, 1.4vw, 0.98rem);
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-size: clamp(0.82rem, 1.35vw, 1rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
   font-variant-numeric: tabular-nums;
 }
 
 .d-horizon strong.negatif {
-  color: var(--brique);
+  color: var(--brique-fonce);
 }
 
 .d-note {
-  margin: 0.7rem 0 0;
-  font-size: 0.8rem;
+  margin: 0.85rem 0 0;
+  font-size: 0.79rem;
 }
 
-/* ---------- Anneau et légendes ---------- */
+/* ---------- Anneau & légendes ---------- */
 .d-donut {
   position: relative;
-  height: 200px;
+  height: 210px;
 }
 
 .d-donut-centre {
@@ -235,32 +306,41 @@
 .d-donut-centre strong {
   color: var(--nuit-900);
   font-family: var(--police-titre);
-  font-size: 1.9rem;
+  font-size: 1.95rem;
+  font-weight: 700;
   line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
 
 .d-donut-centre span {
-  color: #6b6f7a;
-  font-size: 0.8rem;
+  margin-top: 0.3rem;
+  color: var(--cp-encre-douce);
+  font-size: 0.78rem;
 }
 
 .d-legende {
   display: grid;
-  gap: 0.45rem;
-  margin: 0.9rem 0 0;
-  padding: 0;
+  gap: 0.55rem;
+  margin: 1.05rem 0 0;
+  padding: 0.9rem 0 0;
+  border-top: 1px solid var(--ligne);
   list-style: none;
-  font-size: 0.86rem;
+  font-size: 0.85rem;
 }
 
 .d-legende li {
   display: flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.6rem;
+  color: var(--texte-corps);
 }
 
 .d-legende li b {
   margin-left: auto;
+  color: var(--nuit-900);
+  font-family: var(--police-titre);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .d-legende i,
@@ -269,37 +349,40 @@
   width: 9px;
   height: 9px;
   border-radius: 50%;
+  flex: none;
 }
 
 .d-legende-ligne {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 0.9rem;
-  color: #6b6f7a;
+  gap: 0.3rem 0.95rem;
+  color: var(--cp-encre-douce);
   font-size: 0.8rem;
 }
 
 .d-legende-ligne span {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.42rem;
 }
 
-/* ---------- Formulaire du solde ---------- */
+/* ---------- Formulaire du solde initial ---------- */
 .d-solde h3 {
-  margin: 0 0 0.3rem;
-  font-size: 1.05rem;
+  margin: 0 0 0.35rem;
+  font-size: 1.06rem;
 }
 
 .d-solde p {
-  margin: 0 0 1rem;
+  margin: 0 0 1.15rem;
+  color: var(--cp-encre-douce);
+  font-size: 0.88rem;
 }
 
 .d-solde-champs {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  gap: 0.8rem;
+  gap: 0.85rem;
 }
 
 .d-solde-champs .champ {
@@ -309,49 +392,386 @@
 
 /* ---------- Infobulle des graphiques ---------- */
 .infobulle {
-  min-width: 150px;
-  padding: 0.6rem 0.8rem;
-  border: 1px solid var(--ligne-forte);
+  min-width: 160px;
+  padding: 0.72rem 0.92rem;
+  border: 1px solid var(--cp-ligne-forte);
   border-radius: 12px;
-  background: #fff;
-  box-shadow: 0 12px 28px -12px rgba(22, 22, 92, 0.3);
+  background: rgba(255, 253, 250, 0.97);
+  box-shadow: var(--ombre-m);
+  font-family: var(--police-texte);
   font-size: 0.82rem;
+  color: var(--nuit-900);
+  backdrop-filter: blur(8px);
 }
 
 .infobulle-titre {
-  margin-bottom: 0.3rem;
-  color: #6b6f7a;
-  font-size: 0.76rem;
+  margin-bottom: 0.4rem;
+  color: var(--cp-encre-douce);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
 .infobulle-ligne {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  padding: 0.12rem 0;
 }
 
 .infobulle-ligne i {
   width: 8px;
   height: 8px;
   border-radius: 50%;
+  flex: none;
 }
 
 .infobulle-ligne b {
   margin-left: auto;
-  padding-left: 0.8rem;
+  padding-left: 0.9rem;
+  font-family: var(--police-titre);
   font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Carte d'accueil (façon « Hello Grace! ») ---------- */
+.d-accueil {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  margin-bottom: 16px;
+  padding: 1.5rem 1.6rem;
+  border: 1px solid var(--ligne);
+  border-radius: var(--rayon-carte);
+  background: linear-gradient(120deg, #ffffff 55%, #eef6fd 100%);
+  box-shadow: var(--ombre-s);
+}
+
+.d-accueil-surtitre {
+  margin: 0;
+  color: #009fe3;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.d-accueil h1 {
+  margin: 0.3rem 0 0.45rem;
+  color: var(--nuit-900);
+  font-size: clamp(1.55rem, 2.6vw, 2rem);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.d-accueil-resume {
+  max-width: 34rem;
+  margin: 0 0 1.1rem;
+  color: var(--texte-secondaire);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.d-accueil-solde {
+  display: grid;
+  justify-items: end;
+  gap: 0.15rem;
+  min-width: 190px;
+  text-align: right;
+}
+
+.d-accueil-solde > span:first-child {
+  color: var(--cp-encre-douce);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.d-accueil-solde strong {
+  color: var(--nuit-900);
+  font-family: var(--police-titre);
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.d-accueil-solde strong.negatif {
+  color: var(--brique-fonce);
+}
+
+.d-accueil-solde small {
+  color: var(--cp-encre-douce);
+  font-size: 0.78rem;
+}
+
+.d-accueil-alerte,
+.d-accueil-ok {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.d-accueil-alerte {
+  background: var(--cp-danger-fond);
+  color: var(--cp-danger-encre);
+}
+
+.d-accueil-ok {
+  background: var(--cp-ok-fond);
+  color: var(--cp-ok-encre);
+}
+
+/* ---------- Colonne droite : repères, anneaux, clients ---------- */
+.d-aside-ok {
+  margin: 0 0 1rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--cp-ok-ligne);
+  border-radius: 12px;
+  background: var(--cp-ok-fond);
+  color: var(--cp-ok-encre);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.d-calendrier {
+  margin: 0.25rem 0 0;
+  padding: 0 0 0 1.15rem;
+  border-left: 2px solid var(--ligne);
+  list-style: none;
+}
+
+.d-calendrier li {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  padding: 0.55rem 0 0.55rem 0.35rem;
+}
+
+.d-calendrier li::before {
+  content: '';
+  position: absolute;
+  top: 1.05rem;
+  left: calc(-1.15rem - 6px);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #009fe3;
+  box-shadow: 0 0 0 3px #ffffff;
+}
+
+.d-calendrier li.danger::before {
+  background: var(--brique);
+}
+
+.d-calendrier-date {
+  flex: none;
+  width: 54px;
+  color: var(--bronze-fonce);
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.d-calendrier-texte {
+  display: grid;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.d-calendrier-texte b {
+  color: var(--nuit-900);
+  font-size: 0.88rem;
+}
+
+.d-calendrier-texte small {
+  color: var(--cp-encre-douce);
+  font-size: 0.76rem;
+}
+
+.d-calendrier li.danger .d-calendrier-texte small {
+  color: var(--brique-fonce);
+  font-weight: 600;
+}
+
+.d-anneaux {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem 0.5rem;
+  justify-items: center;
+}
+
+.d-anneau {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  width: 98px;
+  text-align: center;
+}
+
+.d-anneau svg {
+  display: block;
+  width: 84px;
+  height: 84px;
+}
+
+.d-anneau-fond {
+  fill: none;
+  stroke: #e3eefb;
+  stroke-width: 9;
+}
+
+.d-anneau-progres {
+  fill: none;
+  stroke-width: 9;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.8s var(--ease);
+}
+
+.d-anneau-centre {
+  position: absolute;
+  top: 42px;
+  right: 0;
+  left: 0;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.d-anneau-centre strong {
+  color: var(--nuit-900);
+  font-family: var(--police-titre);
+  font-size: 1rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.d-anneau-libelle {
+  margin-top: 0.4rem;
+  color: var(--nuit-900);
+  font-size: 0.83rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.d-anneau-sous {
+  font-size: 0.72rem;
+  line-height: 1.3;
+}
+
+.d-clients {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.d-clients li {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--ligne);
+}
+
+.d-clients li:last-child {
+  border-bottom: 0;
+}
+
+.d-client-avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #38bdf8, #009fe3);
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.d-client-infos {
+  display: grid;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.d-client-infos b {
+  overflow: hidden;
+  color: var(--nuit-900);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.d-client-infos small {
+  color: var(--cp-encre-douce);
+  font-size: 0.75rem;
+}
+
+.d-clients strong {
+  margin-left: auto;
+  color: var(--nuit-900);
+  font-family: var(--police-titre);
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.d-lien-plus {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.85rem;
+  color: var(--bronze-fonce);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: gap 0.18s var(--ease), color 0.18s;
+}
+
+.d-lien-plus:hover {
+  gap: 0.65rem;
+  color: #009fe3;
+}
+
+@media (max-width: 720px) {
+  .d-accueil {
+    padding: 1.25rem 1.1rem;
+  }
+
+  .d-accueil-solde {
+    justify-items: start;
+    min-width: 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--ligne);
+    text-align: left;
+  }
 }
 
 /* ---------- Adaptation ---------- */
 @media (max-width: 1100px) {
   .d-tresorerie,
-  .d-creances,
-  .d-flux {
+  .d-flux,
+  .d-aside {
     grid-column: span 12;
   }
 
-  .d-repartition {
-    grid-column: span 12;
+  .d-aside {
+    grid-row: auto;
   }
 
   .d-grille-kpi {
@@ -360,12 +780,35 @@
 }
 
 @media (max-width: 640px) {
-  .d-horizons {
-    grid-template-columns: 1fr;
+  .d-grille-kpi {
+    gap: 12px;
+  }
+
+  .d-grille {
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .d-indicateur {
+    padding: 1.05rem 1.1rem;
   }
 
   .d-carte {
-    padding: 1rem;
+    padding: 1.05rem 1rem 1.15rem;
+  }
+
+  .d-carte-entete {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .d-zone,
+  .d-zone-haute {
+    height: 230px;
+  }
+
+  .d-horizons {
+    grid-template-columns: 1fr;
   }
 
   .d-actions {
@@ -374,5 +817,20 @@
 
   .d-actions .bouton {
     flex: 1;
+  }
+}
+
+@media (max-width: 400px) {
+  .d-grille-kpi {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }

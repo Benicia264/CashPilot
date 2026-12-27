@@ -74,19 +74,19 @@ export default function AssistantPage() {
               type="button"
               onClick={() => poserQuestion(item.question)}
               style={{
-                background: '#f1f0eb',
-                border: '1px solid #e7e4da',
+                background: 'var(--ivoire-2)',
+                border: '1px solid var(--ligne)',
                 padding: '0.4rem 0.8rem',
                 borderRadius: '20px',
                 fontSize: '0.85rem',
                 cursor: 'pointer',
-                color: '#1d2128',
+                color: 'var(--nuit-900)',
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '0.35rem',
               }}
             >
-              <HelpCircle size={13} color="#057a55" />
+              <HelpCircle size={13} color="var(--bronze)" />
               {item.question}
             </button>
           ))}
@@ -104,7 +104,7 @@ export default function AssistantPage() {
           flexDirection: 'column',
           gap: '1rem',
           marginBottom: '1rem',
-          background: '#faf9f5',
+          background: 'var(--nuit-50)',
         }}
       >
         {historique.map((msg, idx) => (
@@ -121,8 +121,8 @@ export default function AssistantPage() {
             {msg.expediteur === 'bot' && (
               <div
                 style={{
-                  background: '#057a55',
-                  color: '#fff',
+                  background: 'var(--or)',
+                  color: 'var(--nuit-950)',
                   borderRadius: '50%',
                   width: '32px',
                   height: '32px',
@@ -137,15 +137,15 @@ export default function AssistantPage() {
             )}
             <div
               style={{
-                background: msg.expediteur === 'user' ? '#057a55' : '#ffffff',
-                color: msg.expediteur === 'user' ? '#ffffff' : '#1d2128',
+                background: msg.expediteur === 'user' ? 'var(--nuit-900)' : '#ffffff',
+                color: msg.expediteur === 'user' ? 'var(--nuit-50)' : 'var(--nuit-900)',
                 padding: '0.9rem 1.1rem',
                 borderRadius: msg.expediteur === 'user' ? '14px 14px 2px 14px' : '14px 14px 14px 2px',
-                boxShadow: '0 1px 2px rgba(0,0,0,0.05)',
+                boxShadow: msg.expediteur === 'user' ? 'var(--ombre-s)' : 'var(--ombre-xs)',
                 whiteSpace: 'pre-line',
                 lineHeight: '1.5',
                 fontSize: '0.95rem',
-                border: msg.expediteur === 'bot' ? '1px solid #e7e4da' : 'none',
+                border: msg.expediteur === 'bot' ? '1px solid var(--ligne)' : 'none',
               }}
             >
               {msg.texte}
@@ -153,8 +153,8 @@ export default function AssistantPage() {
             {msg.expediteur === 'user' && (
               <div
                 style={{
-                  background: '#1d2128',
-                  color: '#fff',
+                  background: 'var(--or)',
+                  color: 'var(--nuit-950)',
                   borderRadius: '50%',
                   width: '32px',
                   height: '32px',
@@ -174,8 +174,8 @@ export default function AssistantPage() {
           <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
             <div
               style={{
-                background: '#057a55',
-                color: '#fff',
+                background: 'var(--or)',
+                color: 'var(--nuit-950)',
                 borderRadius: '50%',
                 width: '32px',
                 height: '32px',
@@ -206,7 +206,7 @@ export default function AssistantPage() {
             flex: 1,
             padding: '0.85rem 1rem',
             borderRadius: '10px',
-            border: '1px solid #d1d5db',
+            border: '1px solid var(--ligne-forte)',
             fontSize: '0.95rem',
             outline: 'none',
             background: '#ffffff',

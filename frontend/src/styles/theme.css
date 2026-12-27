@@ -1,75 +1,567 @@
-/* Palette : nuit et outremer, ivoire, plus le trio vert, ambre, rouge */
+/* ==========================================================================
+   CashPilot : Design System « Portail bleu »
+   Bleu marine et bleu ciel des pages de connexion, Arial partout.
+   Chargé en dernier : fait autorité sur les feuilles historiques.
+   ========================================================================== */
+
 :root {
-  --nuit-950: #0d0d38;
-  --nuit-900: #16165c;
-  --nuit-800: #1f1f7a;
-  --nuit-700: #2d2ba8;
-  --nuit-300: #9c9bd9;
-  --nuit-100: #e4e3fa;
-  --nuit-50: #f1f0fe;
+  /* Encres & surfaces sombres : bleu marine des pages de connexion */
+  --nuit-950: #03162a;
+  --nuit-900: #0a2e52;
+  --nuit-800: #123a5f;
+  --nuit-700: #17527f;
+  --nuit-600: #2a6ea6;
+  --nuit-300: #a9c8e8;
+  --nuit-100: #dbeafe;
+  --nuit-50: #eef6fd;
 
-  --outremer: #4b47e5;
-  --outremer-fonce: #3b37c9;
-  --outremer-pale: #e9e8ff;
+  /* Signature ciel (ex-or & bronze, conservés comme alias d'accent) */
+  --or: #38bdf8;
+  --or-clair: #7dd3fc;
+  --or-pale: #e0f2fe;
+  --bronze: #009fe3;
+  --bronze-fonce: #0a4d8f;
 
-  --ivoire: #f8f7f3;
-  --ivoire-2: #efede6;
-  --ligne: #e7e4da;
-  --ligne-forte: #d6d2c6;
+  /* Papier clair bleuté & lignes */
+  --ivoire: #f2f8fd;
+  --ivoire-2: #e8f3fc;
+  --ligne: #d9e7f4;
+  --ligne-forte: #b9d2e8;
 
-  --ambre: #e7b63c;
-  --ambre-vif: #f0c458;
-  --ambre-fonce: #7d5a0b;
-  --ambre-pale: #fbf0d0;
+  /* Statuts */
+  --ambre: #d99b3c;
+  --ambre-vif: #eab562;
+  --ambre-fonce: #875912;
+  --ambre-pale: #fcf0d7;
 
-  --vert: #2f7d4f;
-  --vert-pale: #e3f1e7;
-  --vert-fonce: #1e5c37;
+  --vert: #1f8a5b;
+  --vert-vif: #28a46e;
+  --vert-fonce: #126241;
+  --vert-pale: #e2f4ea;
 
-  --brique: #c8453b;
-  --brique-pale: #f9e4e1;
+  --brique: #c2453d;
+  --brique-fonce: #932b25;
+  --brique-pale: #fbe6e4;
 
-  /* Anciens noms, conservés pour que le reste du code continue de fonctionner */
+  /* Alias de compatibilité : tout l'existant suit la nouvelle identité */
+  --outremer: var(--bronze);
+  --outremer-fonce: var(--bronze-fonce);
+  --outremer-pale: var(--or-pale);
+  --saphir: var(--or);
+  --saphir-pale: var(--or-pale);
+  --saphir-fonce: var(--bronze-fonce);
   --laiton: var(--ambre);
   --laiton-vif: var(--ambre-vif);
   --laiton-fonce: var(--ambre-fonce);
   --laiton-pale: var(--ambre-pale);
-  --saphir-pale: var(--vert-pale);
-  --saphir-fonce: var(--vert-fonce);
+
+  --vert-principal: var(--bronze);
+  --vert-fonce: var(--bronze-fonce);
+  --vert-clair: var(--or-pale);
+  --fond-principal: var(--ivoire);
+  --fond-carte: #ffffff;
+  --texte-principal: var(--nuit-900);
+  --texte-secondaire: #33506e;
+  --bordure: var(--ligne);
+
+  --bg-ivoire: var(--ivoire);
+  --bg-subtle: var(--ivoire-2);
+  --card-bg: #ffffff;
+  --ligne-douce: var(--ligne);
+  --texte-titre: var(--nuit-900);
+  --texte-corps: #123a5f;
+  --texte-muted: #33506e;
+  --vert-accent: var(--bronze);
+  --vert-hover: var(--bronze-fonce);
+  --vert-pale: var(--or-pale);
+  --vert-texte: var(--bronze-fonce);
+  --rouge-brique: var(--brique);
+  --rouge-pale: var(--brique-pale);
+  --anthracite-900: var(--nuit-900);
+
+  /* Typographie alignée sur les pages de connexion : Arial, système */
+  --police-titre: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+  --police-texte: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --r-s: 10px;
+  --r-m: 16px;
+  --r-l: 22px;
+  --rayon-carte: 20px;
+  --transition: 0.2s var(--ease);
+
+  --ombre-xs: 0 1px 2px rgba(10, 46, 82, 0.05);
+  --ombre-s: 0 2px 10px rgba(10, 46, 82, 0.06), 0 12px 28px -18px rgba(10, 46, 82, 0.16);
+  --ombre-m: 0 16px 38px -16px rgba(10, 46, 82, 0.22), 0 2px 8px rgba(10, 46, 82, 0.05);
+  --ombre-l: 0 30px 70px -26px rgba(10, 46, 82, 0.32);
 }
 
-a {
-  color: var(--outremer-fonce);
+/* ---------- Base ---------- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--police-texte);
+  background: var(--ivoire);
+  color: var(--texte-corps);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--police-titre);
+  color: var(--nuit-900);
+  letter-spacing: -0.025em;
+}
+
+::selection {
+  background: #bae6fd;
+  color: var(--nuit-900);
 }
 
 :focus-visible {
-  outline-color: var(--outremer);
+  outline: 2px solid var(--or);
+  outline-offset: 3px;
 }
 
-.bouton-principal {
-  background: var(--outremer);
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 99px;
+  background: var(--ligne-forte);
+  background-clip: content-box;
+}
+
+a {
+  color: var(--bronze-fonce);
+}
+
+/* ---------- Boutons ---------- */
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.72rem 1.2rem;
+  border: 1px solid transparent;
+  border-radius: var(--r-s);
+  font-family: var(--police-texte);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.18s var(--ease), border-color 0.18s var(--ease),
+    color 0.18s var(--ease), box-shadow 0.18s var(--ease), transform 0.18s var(--ease);
+}
+
+.bouton:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.bouton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.bouton-principal,
+.bouton-accent {
+  background: linear-gradient(180deg, #14b8f9 0%, #009fe3 100%);
   color: #fff;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(22, 22, 92, 0.3);
+  border-color: #009fe0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 10px 24px -12px rgba(0, 159, 227, 0.7);
 }
 
-.bouton-principal:hover:not(:disabled) {
-  background: var(--outremer-fonce);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 10px 20px -8px rgba(75, 71, 229, 0.6);
+.bouton-principal:hover:not(:disabled),
+.bouton-accent:hover:not(:disabled) {
+  background: linear-gradient(180deg, #38c6fb 0%, #0aa9ec 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 14px 28px -12px rgba(0, 159, 227, 0.75);
+  color: #fff !important;
+  transform: translateY(-1px);
+}
+
+.bouton-secondaire {
+  background: var(--fond-carte);
+  border-color: var(--ligne-forte);
+  color: var(--nuit-900);
+  box-shadow: var(--ombre-xs);
+}
+
+.bouton-secondaire:hover:not(:disabled) {
+  background: var(--nuit-50);
+  border-color: var(--or);
+}
+
+.bouton-danger {
+  background: var(--brique-pale);
+  border-color: #ecc3bf;
+  color: var(--brique-fonce);
+}
+
+.bouton-danger:hover:not(:disabled) {
+  background: #f8d5d1;
+}
+
+.bouton-grand {
+  padding: 0.9rem 1.6rem;
+  font-size: 0.96rem;
+  border-radius: 12px;
+}
+
+.bouton-icone {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--texte-secondaire);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.bouton-icone:hover {
+  background: var(--ivoire-2);
+  color: var(--nuit-900);
+}
+
+/* ---------- Surfaces, panneaux, cartes ---------- */
+.panneau,
+.d-carte,
+.d-indicateur,
+.auth-carte,
+.modal {
+  background: var(--fond-carte);
+  border: 1px solid var(--ligne);
+  border-radius: var(--rayon-carte);
+  box-shadow: var(--ombre-s);
+}
+
+.panneau {
+  padding: 1.5rem;
+}
+
+.entete-page {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.6rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--ligne);
+}
+
+.entete-page h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.entete-page p {
+  margin: 0.35rem 0 0;
+  color: var(--texte-secondaire);
+  font-size: 0.92rem;
+}
+
+/* ---------- Champs ---------- */
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  width: 100%;
+}
+
+.champ label {
+  color: var(--nuit-800);
+  font-size: 0.83rem;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+}
+
+.champ input,
+.champ select,
+.champ textarea,
+input,
+select,
+textarea {
+  font-family: var(--police-texte);
+}
+
+.champ input,
+.champ select,
+.champ textarea {
+  width: 100%;
+  padding: 0.72rem 0.9rem;
+  border: 1px solid var(--ligne-forte);
+  border-radius: var(--r-s);
+  background: #ffffff;
+  color: var(--nuit-900);
+  font-size: 0.93rem;
+  outline: none;
+  transition: border-color 0.16s, box-shadow 0.16s, background-color 0.16s;
+}
+
+.champ input::placeholder,
+.champ textarea::placeholder {
+  color: #9db8d2;
+}
+
+.champ input:hover,
+.champ select:hover,
+.champ textarea:hover {
+  border-color: var(--or);
 }
 
 .champ input:focus,
 .champ select:focus,
 .champ textarea:focus {
-  border-color: var(--outremer);
-  box-shadow: 0 0 0 4px rgba(75, 71, 229, 0.16);
+  border-color: var(--bronze);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(0, 159, 227, 0.22);
+}
+
+/* ---------- Tableaux ---------- */
+.tableau-conteneur {
+  border: 1px solid var(--ligne);
+  border-radius: var(--r-m);
+  background: var(--fond-carte);
+  overflow: hidden;
+}
+
+.tableau {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  min-width: 620px;
+}
+
+.tableau th {
+  padding: 0.85rem 1.1rem;
+  background: var(--nuit-50);
+  border-bottom: 1px solid var(--ligne);
+  color: var(--texte-secondaire);
+  font-family: var(--police-texte);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tableau td {
+  padding: 0.95rem 1.1rem;
+  border-bottom: 1px solid var(--ligne);
+  color: var(--texte-corps);
+  font-size: 0.91rem;
+  vertical-align: middle;
+}
+
+.tableau tbody tr {
+  transition: background-color 0.15s;
+}
+
+.tableau tbody tr:hover {
+  background: #f0f7fd;
+}
+
+.tableau tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.tableau td strong,
+.montant,
+.mv-montant {
+  font-family: var(--police-titre);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Badges & messages ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.28rem 0.65rem;
+  border: 1px solid transparent;
+  border-radius: 99px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
 }
 
 .badge-payee,
 .badge-ok {
   background: var(--vert-pale);
   color: var(--vert-fonce);
+  border-color: #c5e8d3;
 }
 
-.l-entete {
-  background: rgba(22, 22, 92, 0.86);
+.badge-retard,
+.badge-erreur {
+  background: var(--brique-pale);
+  color: var(--brique-fonce);
+  border-color: #f0c8c3;
+}
+
+.badge-attente,
+.badge-ambre {
+  background: var(--ambre-pale);
+  color: var(--ambre-fonce);
+  border-color: #f2d9a8;
+}
+
+.badge-annulee,
+.badge-neutre {
+  background: var(--ivoire-2);
+  color: #75655b;
+  border-color: var(--ligne);
+}
+
+.message-erreur,
+.message-succes,
+.notice {
+  padding: 0.85rem 1rem;
+  border-radius: var(--r-s);
+  font-size: 0.88rem;
+  line-height: 1.45;
+  margin-bottom: 1rem;
+}
+
+.message-erreur {
+  background: var(--brique-pale);
+  color: var(--brique-fonce);
+  border: 1px solid #efc7c2;
+}
+
+.message-succes {
+  background: var(--vert-pale);
+  color: var(--vert-fonce);
+  border: 1px solid #c3e6d1;
+}
+
+.notice {
+  background: var(--or-pale);
+  color: var(--bronze-fonce);
+  border: 1px solid #efd7b3;
+}
+
+.muted {
+  color: var(--texte-secondaire) !important;
+}
+
+.etat-vide {
+  border: 1px dashed var(--ligne-forte);
+  border-radius: var(--r-l);
+  background: linear-gradient(180deg, #ffffff, #f2f8fd);
+}
+
+.etat-vide-icone {
+  background: var(--or-pale);
+  color: var(--bronze);
+  box-shadow: 0 8px 20px -10px rgba(167, 112, 53, 0.4);
+}
+
+/* ---------- Infobulles & graphiques ---------- */
+.infobulle {
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--ligne-forte);
+  border-radius: 12px;
+  background: rgba(255, 253, 250, 0.97);
+  box-shadow: var(--ombre-m);
+  font-family: var(--police-texte);
+  font-size: 0.82rem;
+  color: var(--nuit-900);
+  backdrop-filter: blur(8px);
+}
+
+.infobulle-titre {
+  margin-bottom: 0.4rem;
+  color: var(--texte-secondaire);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.infobulle-ligne {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.12rem 0;
+}
+
+.infobulle-ligne i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.infobulle-ligne b {
+  margin-left: auto;
+  font-family: var(--police-titre);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Modale ---------- */
+.modal-fond {
+  background: rgba(14, 11, 10, 0.6);
+  backdrop-filter: blur(6px);
+}
+
+.modal {
+  width: min(560px, calc(100% - 2rem));
+  padding: 0;
+  overflow: hidden;
+  box-shadow: var(--ombre-l);
+  animation: modal-entree 0.25s var(--ease) both;
+}
+
+.modal-entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--ligne);
+  background: var(--nuit-50);
+}
+
+.modal-entete h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.modal-corps,
+.modal form {
+  padding: 1.5rem;
+}
+
+@keyframes modal-entree {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }

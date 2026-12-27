@@ -111,22 +111,22 @@ export default function DepensesPage() {
 
       {/* Cartes d'indicateurs de dépenses */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1rem', marginBottom: '1.5rem' }}>
-        <div className="panneau" style={{ padding: '1.25rem', borderLeft: '4px solid #b91c1c' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#667080', fontSize: '0.875rem' }}>
+        <div className="panneau" style={{ padding: '1.25rem', borderLeft: '4px solid var(--brique)' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--texte-secondaire)', fontSize: '0.875rem' }}>
             <CreditCard size={18} />
             <span>Total des dépenses prévues</span>
           </div>
-          <div style={{ fontSize: '1.5rem', fontWeight: 'bold', marginTop: '0.5rem', color: '#0b1530' }}>
+          <div style={{ fontSize: '1.5rem', fontWeight: 'bold', marginTop: '0.5rem', color: 'var(--nuit-900)' }}>
             {fcfa(totalDepenses)}
           </div>
         </div>
 
-        <div className="panneau" style={{ padding: '1.25rem', borderLeft: '4px solid #d97706' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#667080', fontSize: '0.875rem' }}>
+        <div className="panneau" style={{ padding: '1.25rem', borderLeft: '4px solid var(--ambre)' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--texte-secondaire)', fontSize: '0.875rem' }}>
             <RefreshCw size={18} />
             <span>Charges récurrentes</span>
           </div>
-          <div style={{ fontSize: '1.5rem', fontWeight: 'bold', marginTop: '0.5rem', color: '#0b1530' }}>
+          <div style={{ fontSize: '1.5rem', fontWeight: 'bold', marginTop: '0.5rem', color: 'var(--nuit-900)' }}>
             {fcfa(totalRecurrentes)}
           </div>
         </div>
@@ -242,13 +242,13 @@ export default function DepensesPage() {
                       </span>
                     </td>
                     <td className="nombre">
-                      <strong style={{ color: '#b91c1c' }}>-{fcfa(d.montant)}</strong>
+                      <strong style={{ color: 'var(--brique)' }}>-{fcfa(d.montant)}</strong>
                     </td>
                     <td style={{ textAlign: 'right' }}>
                       {peutModifier && (
                         <button
                           onClick={() => supprimerDepense(d.id, d.libelle)}
-                          style={{ background: 'transparent', border: 'none', cursor: 'pointer', color: '#b91c1c' }}
+                          style={{ background: 'transparent', border: 'none', cursor: 'pointer', color: 'var(--brique)' }}
                           title="Supprimer cette dépense"
                         >
                           <Trash2 size={17} />

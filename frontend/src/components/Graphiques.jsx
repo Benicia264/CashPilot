@@ -16,16 +16,16 @@ import {
 import { abrege, dateCourte, fcfa, nombreFr } from '../utils/format.js';
 
 export const COULEURS = {
-  outremer: '#4b47e5',
-  nuit: '#16165c',
-  lavande: '#b9b6f5',
-  bleuTeal: '#2a7f9e',
-  vert: '#2f7d4f',
-  ambre: '#e7b63c',
-  brique: '#c8453b',
-  gris: '#b8bbc4',
-  texte: '#6b6f7a',
-  ligne: '#e7e4da',
+  outremer: '#009fe3',
+  nuit: '#0a2e52',
+  lavande: '#7dd3fc',
+  bleuTeal: '#38bdf8',
+  vert: '#1f8a5b',
+  ambre: '#d99b3c',
+  brique: '#c2453d',
+  gris: '#b9d2e8',
+  texte: '#33506e',
+  ligne: '#d9e7f4',
 };
 
 const AXE = { fill: COULEURS.texte, fontSize: 12 };
@@ -47,7 +47,7 @@ function Infobulle({ active, payload, label, titre, couleur, valeur = fcfa }) {
   );
 }
 
-// Courbe du solde prévu : bleue au-dessus de zéro, rouge en dessous
+// Courbe du solde prévu : or au-dessus de zéro, rouge en dessous
 export function CourbeTresorerie({ serie }) {
   const valeurs = serie.map((s) => s.solde);
   const max = Math.max(...valeurs, 0);
@@ -83,7 +83,7 @@ export function CourbeTresorerie({ serie }) {
           content={<Infobulle titre={dateCourte} couleur={COULEURS.outremer} />}
           cursor={{ stroke: COULEURS.nuit, strokeDasharray: '3 3' }}
         />
-        <ReferenceLine y={0} stroke="#a7adb8" strokeDasharray="4 4" />
+        <ReferenceLine y={0} stroke="var(--ligne-forte)" strokeDasharray="4 4" />
         <Area
           type="stepAfter"
           dataKey="solde"
@@ -110,19 +110,19 @@ export function BarresClients({ donnees }) {
           width={118}
           tickLine={false}
           axisLine={false}
-          tick={{ fill: '#1b1d24', fontSize: 13 }}
+          tick={{ fill: 'var(--nuit-900)', fontSize: 13 }}
           tickFormatter={(nom) => (nom.length > 15 ? `${nom.slice(0, 14)}…` : nom)}
         />
         <Tooltip
           content={<Infobulle />}
-          cursor={{ fill: 'rgba(75,71,229,0.06)' }}
+          cursor={{ fill: 'rgba(0,159,227,0.07)' }}
         />
         <Bar
           dataKey="montant"
           name="À encaisser"
           barSize={16}
           radius={[0, 8, 8, 0]}
-          label={{ position: 'right', formatter: nombreFr, fill: '#1b1d24', fontSize: 12 }}
+          label={{ position: 'right', formatter: nombreFr, fill: 'var(--nuit-900)', fontSize: 12 }}
         >
           {donnees.map((d) => (
             <Cell key={d.nom} fill={d.couleur} />
@@ -167,7 +167,7 @@ export function FluxHebdo({ donnees }) {
         <YAxis tickFormatter={abrege} tickLine={false} axisLine={false} width={52} tick={AXE} />
         <Tooltip
           content={<Infobulle titre={(l) => `Semaine du ${l}`} />}
-          cursor={{ fill: 'rgba(75,71,229,0.06)' }}
+          cursor={{ fill: 'rgba(0,159,227,0.07)' }}
         />
         <Bar dataKey="encaissements" name="Encaissements" stackId="flux" fill={COULEURS.outremer} />
         <Bar
